@@ -210,6 +210,21 @@ with section("parse"):
         'ADD_DEV_SECTION' : 1,
         'SOURCES' : '*'
       }
+    },
+    'generate_data_structures' : {
+      'pargs' : 1,
+      'spelling': 'generate_data_structures',
+      'kwargs': {
+        'DEV_MODE' : 1,
+        'IDL_FILE' : 1,
+        'OUTPUT_FILE' : 1,
+        'AUTHOR_NAME' : 1,
+        'AUTHOR_MAIL' : 1,
+        'NAMESPACE' : 1,
+        'LICENCE' : 1,
+        'OUTPUT_HEADER_DIR' : 1,
+        'IN_SOURCE_PATH' : 1
+      }
     }
   }
 
