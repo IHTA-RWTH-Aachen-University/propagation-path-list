@@ -10,7 +10,11 @@ typedef [Size=31] sequence<double> MagnitudeSpectra;
 /// - Source
 /// - Receiver
 /// - SpecularReflection
-/// - OuterEdgeDiffraction
+/// - EdgeDiffraction
+/// - Inhomogeneity
+/// - InhomogeneitySource
+/// - InhomogeneityReceiver
+/// - InhomogeneitySpecularReflection
 ///
 /// The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
 /// The material database is optional, and can be used to store materials that are used by the propagation anchors.
@@ -143,6 +147,52 @@ dictionary EdgeDiffraction : PropagationAnchorBase
     Vector vertex_end; ///< End vertex of the wedges edge
     Vector main_wedge_face_normal; ///< Normal of the main wedge polygon face
     Vector opposite_wedge_face_normal; ///< Normal of the opposite wedge polygon face
+};
+
+///
+/// \brief Inhomogeneity anchor
+///
+/// This serves both as the base class for all inhomogeneity types and as a generic inhomogeneity anchor.
+///
+dictionary Inhomogeneity : PropagationAnchorBase
+{
+    Vector wavefront_normal; ///< Normal of the wavefront
+
+    double time_stamp; ///< Time stamp of the inhomogeneity
+};
+
+///
+/// \brief Inhomogeneity anchor extension for a source
+///
+dictionary InhomogeneitySource : Source
+{
+    Vector wavefront_normal; ///< Normal of the wavefront
+
+    double time_stamp; ///< Time stamp of the inhomogeneity
+};
+
+///
+/// \brief Inhomogeneity anchor extension for a receiver
+///
+/// Since the distance law does not apply to inhomogenious media, the spreading loss of the path is stored in the inhomogeneity receiver.
+///
+dictionary InhomogeneityReceiver : Receiver
+{
+    Vector wavefront_normal; ///< Normal of the wavefront
+
+    double time_stamp; ///< Time stamp of the inhomogeneity
+
+    double spreading_loss_db; ///< Spreading loss in dB
+};
+
+///
+/// \brief Inhomogeneity anchor extension for a specular reflection
+///
+dictionary InhomogeneitySpecularReflection : SpecularReflection
+{
+    Vector wavefront_normal; ///< Normal of the wavefront
+
+    double time_stamp; ///< Time stamp of the inhomogeneity
 };
 
 ///
