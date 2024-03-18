@@ -1,34 +1,28 @@
 # Propagation Path List File Format
 
 The **propagation path list** file is designed as an open exchange format for sound propagation based on sound paths.
-These sound paths are typically determined by geometric acoustics.
-A sound path thereby describes the propagation from a sound source to a receiver, including interaction with a geometry.
+Geometric acoustics typically determine these sound paths.
+A sound path describes the propagation from a sound source to a receiver, including interaction with a geometry.
 
 [TOC]
 
 ## Concept
 
-The file is based on the *JavaScript Object Notation* (`.json`).
-It was chosen since it is human-readable and can represent complex tree like structures.
+The data scheme is based on the *JavaScript Object Notation* (`.json`).
+It was chosen since it is human-readable and can represent complex tree-like structures.
+Furthermore, it is widely used and supported by many programming languages.
 
-In its current form the toplevel contains four name-value-pairs:
+In its current form, the top level contains two name-value-pairs:
 
-- **class**: specifies the type of object.
-  For the toplevel, this has to be `"propagation_path_list"`.
-- **identifier**: optional unique identifier.
-  Could be a unique hash of the object.
-  However, at the moment it is not used.
-- **material_database**: `json`-object containing a database with acoustic material specifications that are used in the geometry.
-- **propagation_paths**: `json`-array containing `propagation_path`-objects.
+- **propagation_paths**: `json`-array containing PropagationPath objects.
+- **material_database**: `json`-object containing a database with acoustic material specifications used in the geometry.
 
 For example:
 
 ```json
 {
-    "class": "propagation_path_list",
-    "identifier": "",
-    "material_database": { ... },
-    "propagation_paths": [ { ... }, { ... } ]
+   "propagation_paths": [ { ... }, { ... } ],
+   "material_database": { ... }
 }
 ```
 
@@ -36,26 +30,30 @@ The relationships between the elements can be represented like this:
 
 ```mermaid
 flowchart TD;
-    propagation_path_list --> material_database;
-    propagation_path_list --> propagation_paths;
+    PropagationPathList --> material_database;
+    PropagationPathList --> propagation_paths;
 
-    material_database -->|0...| material;
+    material_database -->|0...| MaterialBase;
 
-    propagation_paths -->|0...| propagation_path;
+    propagation_paths -->|0...| PropagationPath;
 
-    propagation_path -->|0...| propagation_anchors;
+    propagation_path -->|0...| PropagationAnchorBase;
 
-    propagation_anchors --o source;
-    propagation_anchors --o receiver;
-    propagation_anchors --o specular_reflection;
-    propagation_anchors --o outer_edge_diffraction;
+    PropagationAnchorBase --o Source;
+    PropagationAnchorBase --o Receiver;
+    PropagationAnchorBase --o SpecularReflection;
+    PropagationAnchorBase --o EdgeDiffraction;
+    PropagationAnchorBase --o Inhomogeneity;
+    PropagationAnchorBase --o InhomogeneitySource;
+    PropagationAnchorBase --o InhomogeneityReceiver;
+    PropagationAnchorBase --o InhomogeneitySpecularReflection;
 
-    specular_reflection <--> material;
+    SpecularReflection <--> MaterialBase;
 ```
 
-## `material_database`
+## Material database
 
-The `material_database`-object contains name-value-pairs where the name is the name of the material and the value an object containing information about its acoustic properties.
+The `material_database`-object contains name-value-pairs where the name is the material's name and the value of an object containing information about its acoustic properties.
 
 An example could look like this:
 
@@ -72,65 +70,60 @@ An example could look like this:
 ```
 
 The `material`-object contains the properties of the material needed for acoustic modeling.
-At the current moment it is primarily used for specular reflections.
-Each material has a *class* of `"material"` and two type specific values: *type_id* and *type_name*.
-The type specifies what properties are given.
-Implemented are:
+At the moment, it is primarily used for specular reflections.
+Each material has a _type_ member that specifies the type of the material.
+Two types are currently supported:
 
-| *type_id* | *type_name*    |
-| --------- | -------------- |
-| 2         | "scalar"       |
-| 5         | "third_octave" |
+- `ScalarMaterial`: a material with scalar absorption and scattering values.
+- `ThirdOctaveMaterial`: a material with third-octave absorption, scattering, impedance_real and impedance_imag values.
 
-An example for a third-octave `material`-object would look like this:
+An example of a third-octave `material`-object could look like this:
 
 ```json
 {
-    "class": "material",
-    "type_id": 5,
-    "type_name": "third_octave",
-    ...
+    "type": "ThirdOctaveMaterial",
+    "absorption": [ 0.1, 0.2, ... ],
+    "scattering": [ ... ]
 }
 ```
 
-### `scalar` material
+### Scalar material
 
-The scalar material contains scalar floating point values for *absorption*, *scatter_real*, *scatter_imag*.
+The scalar material contains scalar floating point values for *absorption* and *scattering*.
 
 ```json
 {
     ...
     "absorption" : 0.1,
-    "scatter_real" : 0.1,
-    "scatter_imag" : 0.1
+    "scattering" : 0.1
 }
 ```
 
-### `third_octave` material
+### Third-octave material
 
-In the case of a third octave material, the properties are given as arrays with third-octave values for *absorption*, *scatter, *impedanceReal* and *impedanceImag*.
+In the case of a third-octave material, the properties are given as arrays with third-octave values for *absorption*, *scatter, *impedance_real* and *impedance_imag*.
+Note, that the length of the arrays must be 31 and that the impedance values are optional.
 
 ```json
 {
     ...
     "absorption" : [ 0.1, 0.2, ... ],
-    "scatter" : [ ... ],
-    "impedanceReal" : [ ... ],
-    "impedanceImag" : [ ... ]
+    "scattering" : [ ... ],
+    "impedance_real" : [ ... ],
+    "impedance_imag" : [ ... ]
 }
 ```
 
-## `propagation_paths`
+## Propagation Path
 
-The value of the *`propagation_paths`* key is a `json`-array containing `propagation_path`-objects.
-Each of the `propagation_path`-objects describes one possible path from the source to the receiver.
+The value of the top-level *`propagation_paths`* key is a `json`-array containing `propagation_path`-objects.
+Each of the `propagation_path`-objects describes one possible path from a source to a receiver.
 This could include the direct path or a path that is reflected on a surface and then diffracted around an edge.
 
-Each `propagation_path`-object has a *class* of `"propagation_path"` an optional *identifier* similar to the identifier for the `propagation_path_list` and *propagation_anchors* which is an array of `propagation_anchor`-objects.
+Each `propagation_path`-object has an optional *identifier* wich can be used to identify the path with a name and *propagation_anchors*, which is an array of `propagation_anchor`-objects.
 
 ```json
 {
-    "class": "propagation_path",
     "identifier": "",
     "propagation_anchors": [ { ... }, { ... } ]
 }
@@ -141,25 +134,28 @@ For example, the "start" of the sound path at the source is one such interaction
 As a result, different types of anchor points exist.
 These are:
 
-- **source**: the sound source
-- **receiver**:  the sound receiver
-- **specular_reflection**: a specular reflection on a surface
-- **outer_edge_diffraction**: a diffraction on an edge
+- **Source**: the sound source
+- **Receiver**:  the sound receiver
+- **SpecularReflection**: a specular reflection on a surface
+- **EdgeDiffraction**: a diffraction on an edge
+- **Inhomogeneity**: a point in an inhomogeneous medium
+- **InhomogeneitySource**: a source in an inhomogeneous medium
+- **InhomogeneityReceiver**: a receiver in an inhomogeneous medium
+- **InhomogeneitySpecularReflection**: a specular reflection in an inhomogeneous medium
 
 All `propagation_anchor`-object have some common properties.
-The *class* of `"propagation_anchor"`, the *anchor_type*, being one of the above mentioned and an *interaction_point* which describes the 3D point in which the interaction occurs.
+The *type*, being one of the above mentioned and an *interaction_point* which describes the 3D point in which the interaction occurs.
 
 ```json
 {
-    "class": "propagation_anchor",
-    "anchor_type": "source", // or receiver, specular_reflection, outer_edge_diffraction
+    "anchor_type": "Source", // or Receiver, ...
     "interaction_point": [ x, y, z ] // in OpenGL Cartesian coordinates
 }
 ```
 
-### `source`
+### `Source`
 
-The `source` anchor point describes the sound source of the scene.
+The `Source` anchor point describes the sound source of the scene.
 In addition to the common properties, the sound source can have a *name*, an *orientation* given as a quaternion and an optional *directivity_id* which defines the directivity of the source.
 The value of *directivity_id* is a string which defines the name of the directivity.
 The `interaction_point` is the position of the sound source.
@@ -167,31 +163,31 @@ The `interaction_point` is the position of the sound source.
 ```json
 {
     ...
-    "anchor_type": "source",
+    "type": "Source",
     "name": "Loudspeaker",
     "directivity_id": "Genelec8020c",
     "orientation": [ x, y, z, w ]
 }
 ```
 
-### `receiver`
+### `Receiver`
 
-The `receiver` anchor point describes the sound receiver in the scene.
-It follows the same properties as the `source`, so *name*, *orientation* and *directivity_id*
+The `Receiver` anchor point describes the sound receiver in the scene.
+It follows the same properties as the `Source`, so *name*, *orientation* and *directivity_id*
 
 ```json
 {
     ...
-    "anchor_type": "receiver",
+    "type": "Receiver",
     "name": "Loudspeaker",
     "directivity_id": "Genelec8020c",
     "orientation": [ x, y, z, w ]
 }
 ```
 
-### `specular_reflection`
+### `SpecularReflection`
 
-The anchor for specular reflections is the `specular_reflection` anchor.
+The anchor for specular reflections is the `SpecularReflection` anchor.
 The `interaction_point` is the point where the reflection occurs.
 It specifies an additional *polygon_id* which refers back to the 3D geometry, an optional *face_normal* and an optional *material_id*.
 The *face_normal* should be included if it is known.
@@ -200,17 +196,16 @@ When a *material_id* is given, it must be contained in the `material_database` w
 ```json
 {
     ...
-    "anchor_type": "specular_reflection",
+    "type": "SpecularReflection",
     "polygon_id": 0,
     "face_normal": [ x, y, z ],
     "material_id": "acoustic_ceiling"
 }
 ```
 
-### `outer_edge_diffraction`
+### `EdgeDiffraction`
 
-If a diffraction on an edge occurs, an `outer_edge_diffraction` anchor should be used.
-Note, that `inner_edge_diffraction` exists but is not implemented in the IHTA code base.
+If a diffraction on an edge occurs, an `EdgeDiffraction` anchor should be used.
 It adds the *main_wedge_face_id* and *opposite_wedge_face_id* properties that refer back to the 3D geometry.
 
 *vertex_start* and *vertex_end* are the 3D points that define the edge on which the diffraction occurs.
@@ -221,7 +216,7 @@ While *opposite_wedge_face_id* and *opposite_wedge_face_normal* define the ID an
 ```json
 {
     ...
-    "anchor_type": "outer_edge_diffraction",
+    "type": "EdgeDiffraction",
     "vertex_start": [ x, y, z ],
     "vertex_end": [ x, y, z ],
     "main_wedge_face_id": 0,
@@ -233,14 +228,18 @@ While *opposite_wedge_face_id* and *opposite_wedge_face_normal* define the ID an
 
 ### Anchor types for propagation in inhomogeneous media
 
-In inhomogeneous (moving) media sound paths are usually curved and the speed of sound is not constant. Thus, the sound path is approximated using a series of points with a time stamp and the propagation direction (wavefront normal) as meta data. The time stamp usually refers to the time travelled since the sound wave was emitted by the source. In total, the presented format provides four anchor types.
+In inhomogeneous (moving) media sound paths are usually curved and the speed of sound is not constant.
+Thus, the sound path is approximated using a series of points with a time stamp and the propagation direction (wavefront normal) as meta data.
+The time stamp usually refers to the time travelled since the sound wave was emitted by the source.
+In total, the presented format provides four anchor types.
 
-- `inhomogeneity`
-- `inhomogeneity_source`
-- `inhomogeneity_specular_reflection`
-- `inhomogeneity_receiver`
+- `Inhomogeneity`
+- `InhomogeneitySource`
+- `InhomogeneitySpecularReflection`
+- `InhomogeneityReceiver`
 
 All anchor types have in common that they have properties for the wavefront normal and propagation time *t* as discussed above:
+
 ```json
 {
     ...
@@ -249,9 +248,15 @@ All anchor types have in common that they have properties for the wavefront norm
 }
 ```
 
-The most basic anchor is `inhomogeneity` which only has the `interaction_point` as additinal property. The other ones extend the respecitve anchor types for homogeneous media, namely [`source`](#source), [`specular_reflection`](#specular_reflection) and [`receiver`](#receiver), with the properties above.
+The most basic anchor is `Inhomogeneity` which only has the `interaction_point` as additinal property. The other ones extend the respecitve anchor types for homogeneous media, namely [`Source`](#source), [`SpecularReflection`](#specularreflection) and [`Receiver`](#receiver), with the properties above.
 
-Since, the well-known distance law does not hold in such media, the spreading loss must be calculated by other means, e.g. using the Blokhintzev invariant. Broadly spoken, the spreading loss depends on the density of the sound paths at the receiver. Since it cannot be derived by a single sound path alone, it must be determined during the sound path simulation process. Thus, the `inhomogeneity_receiver` anchor has additional property storing the spreading loss factor *g* (usually < 1.0 for source-receiver distances above 1 m). To avoid numerical issues it is stored in dB meaning 20 log10(*g*). Here, is an example for a spreading loss factor of 0.5:
+Since, the well-known distance law does not hold in such media, the spreading loss must be calculated by other means, e.g. using the Blokhintzev invariant.
+Broadly spoken, the spreading loss depends on the density of the sound paths at the receiver.
+Since it cannot be derived by a single sound path alone, it must be determined during the sound path simulation process.
+Thus, the `inhomogeneity_receiver` anchor has additional property storing the spreading loss factor *g* (usually < 1.0 for source-receiver distances above 1 m).
+To avoid numerical issues it is stored in dB meaning 20 log10(*g*).
+Here, is an example for a spreading loss factor of 0.5:
+
 ```json
 {
     ...
@@ -264,11 +269,6 @@ Since, the well-known distance law does not hold in such media, the spreading lo
 The coordinate system used in a **propagation path list** file is the OpenGL coordinate system.
 This means a right-handed, y-up coordinate system with 1 meter as the unit.
 
-## Inhomogeneous sound propagation - WIP
-
-The propagation path format also supports inhomogeneous sound propagation.
-This is not documented yet.
-
 ## Examples
 
 ### Only direct sound
@@ -279,17 +279,13 @@ This is not documented yet.
 
 ```json
 {
-   "class": "propagation_path_list",
-   "identifier": "",
    "material_database": {},
    "propagation_paths": [
       {
-         "class": "propagation_path",
          "identifier": "",
          "propagation_anchors": [
             {
-               "anchor_type": "source",
-               "class": "propagation_anchor",
+               "type": "Source",
                "directivity_id": "Loudspeaker_Genelec8020c_1x1",
                "interaction_point": [
                   -2,
@@ -305,8 +301,7 @@ This is not documented yet.
                ]
             },
             {
-               "anchor_type": "receiver",
-               "class": "propagation_anchor",
+               "type": "Receiver",
                "directivity_id": "Omnidirectional",
                "interaction_point": [
                   2,
@@ -337,13 +332,10 @@ This is not documented yet.
 
 ```json
 {
-   "class": "propagation_path_list",
-   "identifier": "",
    "material_database": {"mat_Tiles": {
          "absorption": [
             0.00200, 0.00200, 0.00200, 0.00300, 0.00499, 0.00499, 0.00600, 0.00800, 0.00999, 0.01099, 0.00999, 0.01099, 0.01400, 0.01300, 0.01999, 0.02099, 0.02199, 0.02099, 0.02400, 0.02300, 0.02999, 0.02999, 0.02600, 0.02300, 0.02899, 0.03200, 0.02999, 0.03099, 0.02899, 0.03099, 0.03700
          ],
-         "class": "material",
          "impedanceImag": [
             -1039759.125, -883068.9375, -745630.0, -626006.4375, -531668.1875, -451546.5625, -376898.875, -320100.75, -271862.03125, -232254.375, -192722.640625, -163679.625, -138204.875, -116032.2734375, -98546.375, -83208.828125, -69859.3984375, -59331.6875, -50390.48828125, -42060.15625, -35721.75, -30338.53515625, -25616.7109375, -21506.94921875, -18265.8828125, -15334.03125, -12948.66015625, -10997.31640625, -9340.0361328125, -7795.98291015625, -6621.1396484375
          ],
@@ -353,18 +345,15 @@ This is not documented yet.
          "scatter": [
             0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05000, 0.05400, 0.05999, 0.06800, 0.07599, 0.08500, 0.09499, 0.10800, 0.12099, 0.13500, 0.15199, 0.17100, 0.19099, 0.21500, 0.24099, 0.27000, 0.30199, 0.34099, 0.38199
          ],
-         "type_id": 5,
-         "type_name": "third_octave"
+         "type": "ThirdOctaveMaterial"
       }
    },
    "propagation_paths": [
       {
-         "class": "propagation_path",
          "identifier": "",
          "propagation_anchors": [
             {
-               "anchor_type": "source",
-               "class": "propagation_anchor",
+               "type": "Source",
                "directivity_id": "Loudspeaker_Genelec8020c_1x1",
                "interaction_point": [
                   -2,
@@ -380,8 +369,7 @@ This is not documented yet.
                ]
             },
             {
-               "anchor_type": "receiver",
-               "class": "propagation_anchor",
+               "type": "Receiver",
                "directivity_id": "Omnidirectional",
                "interaction_point": [
                   2,
@@ -399,12 +387,10 @@ This is not documented yet.
          ]
       },
       {
-         "class": "propagation_path",
          "identifier": "",
          "propagation_anchors": [
             {
-               "anchor_type": "source",
-               "class": "propagation_anchor",
+               "type": "Source",
                "directivity_id": "Loudspeaker_Genelec8020c_1x1",
                "interaction_point": [
                   -2,
@@ -420,8 +406,7 @@ This is not documented yet.
                ]
             },
             {
-               "anchor_type": "specular_reflection",
-               "class": "propagation_anchor",
+               "type": "SpecularReflection",
                "face_normal": [
                   0.0,
                   1.0,
@@ -436,8 +421,7 @@ This is not documented yet.
                "polygon_id": 0
             },
             {
-               "anchor_type": "receiver",
-               "class": "propagation_anchor",
+               "type": "Receiver",
                "directivity_id": "Omnidirectional",
                "interaction_point": [
                   2,
@@ -467,17 +451,13 @@ This is not documented yet.
 
 ```json
 {
-   "class": "propagation_path_list",
-   "identifier": "",
    "material_database": {},
    "propagation_paths": [
       {
-         "class": "propagation_path",
          "identifier": "",
          "propagation_anchors": [
             {
-               "anchor_type": "source",
-               "class": "propagation_anchor",
+               "type": "Source",
                "directivity_id": "Loudspeaker_Genelec8020c_1x1",
                "interaction_point": [
                   -2,
@@ -493,8 +473,7 @@ This is not documented yet.
                ]
             },
             {
-               "anchor_type": "outer_edge_diffraction",
-               "class": "propagation_anchor",
+               "type": "EdgeDiffraction",
                "interaction_point": [
                   0.0,
                   2.0,
@@ -524,8 +503,7 @@ This is not documented yet.
                ]
             },
             {
-               "anchor_type": "receiver",
-               "class": "propagation_anchor",
+               "type": "Receiver",
                "directivity_id": "Omnidirectional",
                "interaction_point": [
                   1,
