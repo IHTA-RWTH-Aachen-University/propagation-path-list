@@ -9,6 +9,11 @@ In addition to the schema definition, implementations for some programming langu
 Please note that the repository is currently under development, and the content may be subject to minor changes.
 An effort will be made to keep the data structures stable, but the documentation and the provided language bindings may be updated.
 
+## Schema
+
+A JSON schema file can be found in the `schema` folder.
+This can be used to validate the data scheme.
+
 ## Usage
 
 The provided language bindings can be used to read and write propagation path lists in the JSON format.

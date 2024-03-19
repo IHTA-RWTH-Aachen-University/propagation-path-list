@@ -1,0 +1,603 @@
+{
+    "$defs": {
+      "EdgeDiffraction": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "main_wedge_face_id": {
+            "title": "Main Wedge Face Id",
+            "type": "integer"
+          },
+          "opposite_wedge_face_id": {
+            "title": "Opposite Wedge Face Id",
+            "type": "integer"
+          },
+          "vertex_start": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Vertex Start",
+            "type": "array"
+          },
+          "vertex_end": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Vertex End",
+            "type": "array"
+          },
+          "main_wedge_face_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Main Wedge Face Normal",
+            "type": "array"
+          },
+          "opposite_wedge_face_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Opposite Wedge Face Normal",
+            "type": "array"
+          },
+          "type": {
+            "const": "EdgeDiffraction",
+            "default": "EdgeDiffraction",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "main_wedge_face_id",
+          "opposite_wedge_face_id",
+          "vertex_start",
+          "vertex_end",
+          "main_wedge_face_normal",
+          "opposite_wedge_face_normal"
+        ],
+        "title": "EdgeDiffraction",
+        "type": "object"
+      },
+      "Inhomogeneity": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "wavefront_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Wavefront Normal",
+            "type": "array"
+          },
+          "time_stamp": {
+            "title": "Time Stamp",
+            "type": "number"
+          },
+          "type": {
+            "const": "Inhomogeneity",
+            "default": "Inhomogeneity",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "wavefront_normal",
+          "time_stamp"
+        ],
+        "title": "Inhomogeneity",
+        "type": "object"
+      },
+      "InhomogeneityReceiver": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "directivity_id": {
+            "title": "Directivity Id",
+            "type": "string"
+          },
+          "orientation": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Orientation",
+            "type": "array"
+          },
+          "type": {
+            "const": "InhomogeneityReceiver",
+            "default": "InhomogeneityReceiver",
+            "title": "Type"
+          },
+          "wavefront_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Wavefront Normal",
+            "type": "array"
+          },
+          "time_stamp": {
+            "title": "Time Stamp",
+            "type": "number"
+          },
+          "spreading_loss_db": {
+            "title": "Spreading Loss Db",
+            "type": "number"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "name",
+          "directivity_id",
+          "orientation",
+          "wavefront_normal",
+          "time_stamp",
+          "spreading_loss_db"
+        ],
+        "title": "InhomogeneityReceiver",
+        "type": "object"
+      },
+      "InhomogeneitySource": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "directivity_id": {
+            "title": "Directivity Id",
+            "type": "string"
+          },
+          "orientation": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Orientation",
+            "type": "array"
+          },
+          "type": {
+            "const": "InhomogeneitySource",
+            "default": "InhomogeneitySource",
+            "title": "Type"
+          },
+          "wavefront_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Wavefront Normal",
+            "type": "array"
+          },
+          "time_stamp": {
+            "title": "Time Stamp",
+            "type": "number"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "name",
+          "directivity_id",
+          "orientation",
+          "wavefront_normal",
+          "time_stamp"
+        ],
+        "title": "InhomogeneitySource",
+        "type": "object"
+      },
+      "InhomogeneitySpecularReflection": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "polygon_id": {
+            "title": "Polygon Id",
+            "type": "integer"
+          },
+          "material_id": {
+            "title": "Material Id",
+            "type": "string"
+          },
+          "face_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Face Normal",
+            "type": "array"
+          },
+          "type": {
+            "const": "InhomogeneitySpecularReflection",
+            "default": "InhomogeneitySpecularReflection",
+            "title": "Type"
+          },
+          "wavefront_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Wavefront Normal",
+            "type": "array"
+          },
+          "time_stamp": {
+            "title": "Time Stamp",
+            "type": "number"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "polygon_id",
+          "material_id",
+          "face_normal",
+          "wavefront_normal",
+          "time_stamp"
+        ],
+        "title": "InhomogeneitySpecularReflection",
+        "type": "object"
+      },
+      "MaterialBase": {
+        "properties": {},
+        "title": "MaterialBase",
+        "type": "object"
+      },
+      "PropagationAnchorBase": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          }
+        },
+        "required": [
+          "interaction_point"
+        ],
+        "title": "PropagationAnchorBase",
+        "type": "object"
+      },
+      "PropagationPath": {
+        "properties": {
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "propagation_anchors": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "$ref": "#/$defs/Receiver"
+                },
+                {
+                  "$ref": "#/$defs/SpecularReflection"
+                },
+                {
+                  "$ref": "#/$defs/EdgeDiffraction"
+                },
+                {
+                  "$ref": "#/$defs/Inhomogeneity"
+                },
+                {
+                  "$ref": "#/$defs/InhomogeneitySource"
+                },
+                {
+                  "$ref": "#/$defs/InhomogeneityReceiver"
+                },
+                {
+                  "$ref": "#/$defs/InhomogeneitySpecularReflection"
+                },
+                {
+                  "$ref": "#/$defs/PropagationAnchorBase"
+                }
+              ]
+            },
+            "title": "Propagation Anchors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "identifier",
+          "propagation_anchors"
+        ],
+        "title": "PropagationPath",
+        "type": "object"
+      },
+      "Receiver": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "directivity_id": {
+            "title": "Directivity Id",
+            "type": "string"
+          },
+          "orientation": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Orientation",
+            "type": "array"
+          },
+          "type": {
+            "const": "Receiver",
+            "default": "Receiver",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "name",
+          "directivity_id",
+          "orientation"
+        ],
+        "title": "Receiver",
+        "type": "object"
+      },
+      "ScalarMaterial": {
+        "properties": {
+          "absorption": {
+            "title": "Absorption",
+            "type": "number"
+          },
+          "scattering": {
+            "title": "Scattering",
+            "type": "number"
+          },
+          "type": {
+            "const": "ScalarMaterial",
+            "default": "ScalarMaterial",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "absorption",
+          "scattering"
+        ],
+        "title": "ScalarMaterial",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "directivity_id": {
+            "title": "Directivity Id",
+            "type": "string"
+          },
+          "orientation": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Orientation",
+            "type": "array"
+          },
+          "type": {
+            "const": "Source",
+            "default": "Source",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "name",
+          "directivity_id",
+          "orientation"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "SpecularReflection": {
+        "properties": {
+          "interaction_point": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Interaction Point",
+            "type": "array"
+          },
+          "polygon_id": {
+            "title": "Polygon Id",
+            "type": "integer"
+          },
+          "material_id": {
+            "title": "Material Id",
+            "type": "string"
+          },
+          "face_normal": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Face Normal",
+            "type": "array"
+          },
+          "type": {
+            "const": "SpecularReflection",
+            "default": "SpecularReflection",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "interaction_point",
+          "polygon_id",
+          "material_id",
+          "face_normal"
+        ],
+        "title": "SpecularReflection",
+        "type": "object"
+      },
+      "ThirdOctaveMaterial": {
+        "properties": {
+          "absorption": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 31,
+            "minItems": 31,
+            "title": "Absorption",
+            "type": "array"
+          },
+          "scattering": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 31,
+            "minItems": 31,
+            "title": "Scattering",
+            "type": "array"
+          },
+          "impedance_real": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 31,
+            "minItems": 31,
+            "title": "Impedance Real",
+            "type": "array"
+          },
+          "impedance_imag": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 31,
+            "minItems": 31,
+            "title": "Impedance Imag",
+            "type": "array"
+          },
+          "type": {
+            "const": "ThirdOctaveMaterial",
+            "default": "ThirdOctaveMaterial",
+            "title": "Type"
+          }
+        },
+        "required": [
+          "absorption",
+          "scattering",
+          "impedance_real",
+          "impedance_imag"
+        ],
+        "title": "ThirdOctaveMaterial",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "propagation_paths": {
+        "items": {
+          "$ref": "#/$defs/PropagationPath"
+        },
+        "title": "Propagation Paths",
+        "type": "array"
+      },
+      "material_database": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScalarMaterial"
+            },
+            {
+              "$ref": "#/$defs/ThirdOctaveMaterial"
+            },
+            {
+              "$ref": "#/$defs/MaterialBase"
+            }
+          ]
+        },
+        "title": "Material Database",
+        "type": "object"
+      }
+    },
+    "required": [
+      "propagation_paths",
+      "material_database"
+    ],
+    "title": "PropagationPathList",
+    "type": "object"
+  }
