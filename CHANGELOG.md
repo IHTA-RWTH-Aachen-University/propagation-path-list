@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `CONTRIBUTION.md` and `CODE_OF_CONDUCT.md` file
 - `CHANGELOG.md` file
 - Python implementation of the data scheme
 - JSON schema for the data scheme
