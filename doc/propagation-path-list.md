@@ -51,6 +51,8 @@ flowchart TD;
     SpecularReflection <--> MaterialBase;
 ```
 
+![Data scheme](./figs/ppl_schema.svg)
+
 ## Material database
 
 The `material_database`-object contains name-value-pairs where the name is the material's name and the value of an object containing information about its acoustic properties.
