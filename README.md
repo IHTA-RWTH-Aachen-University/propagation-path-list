@@ -25,6 +25,10 @@ If you have any questions or suggestions or want to contribute to the project, p
 You can also checkout our [CONTRIBUTING.md](./CONTRIBUTING.md) file for more information on how to contribute to the project.
 We are looking forward to your feedback and contributions.
 
+## Acknowledgment
+
+This data scheme is based on the initial ideas of Jonas Stienen and Armin Erraji.
+
 ## Publications
 
 - t.b.d.
