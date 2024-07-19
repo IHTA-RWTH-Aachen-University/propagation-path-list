@@ -48,12 +48,12 @@ generate_data_structures (
 	${PROJECT_NAME}
 	DEV_MODE ${DEVELOPER_MODE}
 	IDL_FILE idl/propagation_path_list.webidl
-	OUTPUT_FILE "propagation_path_list.hpp"
 	AUTHOR_NAME "Pascal Palenda"
 	AUTHOR_MAIL "ppa@akustik.rwth-aachen.de"
 	NAMESPACE "propagation_path_list"
 	LICENCE "Apache License 2.0"
 	OUTPUT_HEADER_DIR "propagation_path_list"
+	OUTPUT_CPP "propagation_path_list.hpp"
 	IN_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
