@@ -59,7 +59,32 @@ generate_data_structures (
 
 # ---Installation---
 
-# TODO
+# based on cereal's CMakeLists.txt
+include (GNUInstallDirs)
+include (CMakePackageConfigHelpers)
+
+install (TARGETS ${PROJECT_NAME} EXPORT ${PROJECT_NAME}Targets)
+install (DIRECTORY include/propagation_path_list DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+set (configFile ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake)
+set (versionFile ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake)
+set (configInstallDestination ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME})
+
+configure_package_config_file (
+	${CMAKE_CURRENT_SOURCE_DIR}/cmake/Config.cmake.in ${configFile} INSTALL_DESTINATION ${configInstallDestination}
+)
+if (${CMAKE_VERSION} VERSION_GREATER 3.13)
+	write_basic_package_version_file ("${versionFile}" COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
+else ()
+	write_basic_package_version_file ("${versionFile}" COMPATIBILITY SameMajorVersion)
+endif ()
+
+install (FILES ${configFile} ${versionFile} DESTINATION ${configInstallDestination})
+install (
+	EXPORT ${PROJECT_NAME}Targets
+	NAMESPACE "IHTA::"
+	DESTINATION ${configInstallDestination}
+)
 
 # ---Documentation---
 
