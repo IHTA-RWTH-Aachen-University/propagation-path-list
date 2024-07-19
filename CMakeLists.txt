@@ -75,6 +75,7 @@ if (DOXYGEN_FOUND)
 	endif ()
 
 	build_doc (
+		NAME propagation_path_list_doc
 		ADD_DEV_SECTION ${DOXYGEN_ADD_DEV_DOC}
 		README_MAINPAGE ${CMAKE_CURRENT_SOURCE_DIR}/README.md
 		COLOR_STYLE ${DOXY_THEME}
