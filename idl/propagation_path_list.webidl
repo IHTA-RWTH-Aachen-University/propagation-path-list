@@ -86,6 +86,8 @@ dictionary Source : PropagationAnchorBase
     string directivity_id;
 
     Quaternion orientation; ///< Orientation of the source, defined as a quaternion
+
+    float sound_power_W; ///< Sound power of the source in Watts
 };
 
 ///
