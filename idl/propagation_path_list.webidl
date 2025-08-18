@@ -41,14 +41,14 @@ dictionary PropagationPath
     /// This could be the name of the path, or a unique identifier.
     /// For example a path with a source and a receiver might be called "S-R" for source to receiver.
     ///
-    string identifier;
+    required string identifier;
 
     ///
     /// \brief List of propagation anchors
     ///
     /// This list contains the propagation anchors that make up the propagation path.
     ///
-    ObservableArray<PropagationAnchorBase> propagation_anchors;
+    required ObservableArray<PropagationAnchorBase> propagation_anchors;
 };
 
 ///
@@ -62,7 +62,7 @@ dictionary PropagationAnchorBase
     /// This is the point in space where the propagation anchor interacts with the environment.
     /// For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.
     ///
-    Vector interaction_point;
+    required Vector interaction_point;
 };
 
 ///
@@ -73,7 +73,7 @@ dictionary PropagationAnchorBase
 ///
 dictionary Source : PropagationAnchorBase
 {
-    string name; ///< Name of the source
+    required string name; ///< Name of the source
 
     ///
     /// \brief Identifier of the directivity pattern
@@ -96,7 +96,7 @@ dictionary Source : PropagationAnchorBase
 ///
 dictionary Receiver : PropagationAnchorBase
 {
-    string name; ///< Name of the source
+    required string name; ///< Name of the receiver
 
     ///
     /// \brief Identifier of the directivity pattern
@@ -119,7 +119,7 @@ dictionary Receiver : PropagationAnchorBase
 ///
 dictionary SpecularReflection : PropagationAnchorBase
 {
-    long polygon_id; ///< Identifier of the polygon that is reflected from
+    required long polygon_id; ///< Identifier of the polygon that is reflected from
 
     ///
     /// \brief Identifier of the material
@@ -143,13 +143,13 @@ dictionary SpecularReflection : PropagationAnchorBase
 ///
 dictionary EdgeDiffraction : PropagationAnchorBase
 {
-    long main_wedge_face_id; ///< Identifier of the main wedge polygon
-    long opposite_wedge_face_id; ///< Identifier of the opposite wedge polygon
+    required long main_wedge_face_id; ///< Identifier of the main wedge polygon
+    required long opposite_wedge_face_id; ///< Identifier of the opposite wedge polygon
 
     Vector vertex_start; ///< Start vertex of the wedges edge
     Vector vertex_end; ///< End vertex of the wedges edge
-    Vector main_wedge_face_normal; ///< Normal of the main wedge polygon face
-    Vector opposite_wedge_face_normal; ///< Normal of the opposite wedge polygon face
+    required Vector main_wedge_face_normal; ///< Normal of the main wedge polygon face
+    required Vector opposite_wedge_face_normal; ///< Normal of the opposite wedge polygon face
 };
 
 ///
@@ -159,9 +159,9 @@ dictionary EdgeDiffraction : PropagationAnchorBase
 ///
 dictionary Inhomogeneity : PropagationAnchorBase
 {
-    Vector wavefront_normal; ///< Normal of the wavefront
+    required Vector wavefront_normal; ///< Normal of the wavefront
 
-    double time_stamp; ///< Time stamp of the inhomogeneity
+    required double time_stamp; ///< Time stamp of the inhomogeneity
 };
 
 ///
@@ -169,9 +169,9 @@ dictionary Inhomogeneity : PropagationAnchorBase
 ///
 dictionary InhomogeneitySource : Source
 {
-    Vector wavefront_normal; ///< Normal of the wavefront
+    required Vector wavefront_normal; ///< Normal of the wavefront
 
-    double time_stamp; ///< Time stamp of the inhomogeneity
+    required double time_stamp; ///< Time stamp of the inhomogeneity
 };
 
 ///
@@ -181,11 +181,11 @@ dictionary InhomogeneitySource : Source
 ///
 dictionary InhomogeneityReceiver : Receiver
 {
-    Vector wavefront_normal; ///< Normal of the wavefront
+    required Vector wavefront_normal; ///< Normal of the wavefront
 
-    double time_stamp; ///< Time stamp of the inhomogeneity
+    required double time_stamp; ///< Time stamp of the inhomogeneity
 
-    double spreading_loss_db; ///< Spreading loss in dB
+    required double spreading_loss_db; ///< Spreading loss in dB
 };
 
 ///
@@ -193,9 +193,9 @@ dictionary InhomogeneityReceiver : Receiver
 ///
 dictionary InhomogeneitySpecularReflection : SpecularReflection
 {
-    Vector wavefront_normal; ///< Normal of the wavefront
+    required Vector wavefront_normal; ///< Normal of the wavefront
 
-    double time_stamp; ///< Time stamp of the inhomogeneity
+    required double time_stamp; ///< Time stamp of the inhomogeneity
 };
 
 ///
@@ -210,7 +210,7 @@ dictionary MaterialBase
 ///
 dictionary ScalarMaterial : MaterialBase
 {
-    double absorption; ///< Absorption coefficient, applied to all frequencies
+    required double absorption; ///< Absorption coefficient, applied to all frequencies
     double scattering; ///< Scattering coefficient, applied to all frequencies
 };
 
@@ -221,8 +221,8 @@ dictionary ScalarMaterial : MaterialBase
 ///
 dictionary ThirdOctaveMaterial : MaterialBase
 {
-    MagnitudeSpectra absorption; ///< Absorption coefficient, defined for the 1/3 octave band center frequencies
+    required MagnitudeSpectra absorption; ///< Absorption coefficient, defined for the 1/3 octave band center frequencies
     MagnitudeSpectra scattering; ///< Scattering coefficient, defined for the 1/3 octave band center frequencies
-    MagnitudeSpectra? impedance_real; ///< Real part of the material impedance, defined for the 1/3 octave band center frequencies, optional
-    MagnitudeSpectra? impedance_imag; ///< Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional
+    MagnitudeSpectra impedance_real; ///< Real part of the material impedance, defined for the 1/3 octave band center frequencies, optional
+    MagnitudeSpectra impedance_imag; ///< Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional
 };
