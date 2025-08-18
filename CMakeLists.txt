@@ -30,7 +30,6 @@ CPMAddPackage (
 	GIT_TAG main
 )
 
-set_target_properties (cereal PROPERTIES FOLDER "external_libs")
 set_target_properties (poly-scribe PROPERTIES FOLDER "external_libs")
 
 # ---Library---
@@ -41,6 +40,8 @@ add_library (IHTA::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 target_include_directories (
 	${PROJECT_NAME} INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>
 )
+
+target_compile_features (${PROJECT_NAME} INTERFACE cxx_std_20)
 
 # ---Generate Data Structures---
 
