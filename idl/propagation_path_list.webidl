@@ -4,7 +4,7 @@ typedef [Size=31] sequence<double> MagnitudeSpectra;
 typedef ObservableArray<PropagationPath> PathList;
 
 ///
-/// \brief Top-level datastructure for the propagation path list
+/// \brief Top-level data structure for the propagation path list
 ///
 /// The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
 /// The propagation anchors can be of type
@@ -81,7 +81,7 @@ dictionary Source : PropagationAnchorBase
     /// This is the identifier of the directivity pattern that is used by the source.
     /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
     ///
-    /// \todo The directivies might be added to the data model as well.
+    /// \todo The directivities might be added to the data model as well.
     ///
     string directivity_id;
 
@@ -106,7 +106,7 @@ dictionary Receiver : PropagationAnchorBase
     /// This is the identifier of the directivity pattern that is used by the receiver.
     /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
     ///
-    /// \todo The directivies might be added to the data model as well.
+    /// \todo The directivities might be added to the data model as well.
     ///
     string directivity_id;
 
@@ -139,7 +139,7 @@ dictionary SpecularReflection : PropagationAnchorBase
 /// The edge diffraction anchor is a point in space where sound is diffracted around an edge.
 /// The diffraction is assumed to be caused by a wedge-shaped edge.
 ///
-/// The main wedge face is defined to be the face that is iluminated by the previous propagation anchor.
+/// The main wedge face is defined to be the face that is illuminated by the previous propagation anchor.
 ///
 /// \todo: Do we separate outer and inner edge diffraction?
 ///
@@ -182,7 +182,7 @@ dictionary InhomogeneitySource : Source
 ///
 /// \brief Inhomogeneity anchor extension for a receiver
 ///
-/// Since the distance law does not apply to inhomogenious media, the spreading loss of the path is stored in the inhomogeneity receiver.
+/// Since the distance law does not apply to inhomogeneous media, the spreading loss of the path is stored in the inhomogeneity receiver.
 ///
 dictionary InhomogeneityReceiver : Receiver
 {
