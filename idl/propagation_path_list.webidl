@@ -1,6 +1,7 @@
 typedef [Size=3] sequence<double> Vector;
 typedef [Size=4] sequence<double> Quaternion;
 typedef [Size=31] sequence<double> MagnitudeSpectra;
+typedef ObservableArray<PropagationPath> PathList;
 
 ///
 /// \brief Top-level datastructure for the propagation path list
@@ -22,7 +23,9 @@ typedef [Size=31] sequence<double> MagnitudeSpectra;
 ///
 dictionary PropagationPathList
 {
-    ObservableArray<PropagationPath> propagation_paths; ///< List of propagation paths
+    PathList propagation_paths; ///< List of propagation paths
+
+    ObservableArray<PathList> dynamic_propagation_paths; ///< List of dynamic propagation paths
 
     record<ByteString, MaterialBase>? material_database; ///< Optional material database storing MaterialBase objects
 };
