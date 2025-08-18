@@ -27,7 +27,7 @@ dictionary PropagationPathList
 
     ObservableArray<PathList> dynamic_propagation_paths; ///< List of dynamic propagation paths
 
-    record<ByteString, MaterialBase>? material_database; ///< Optional material database storing MaterialBase objects
+    record<ByteString, MaterialBase> material_database; ///< Optional material database storing MaterialBase objects
 };
 
 ///
