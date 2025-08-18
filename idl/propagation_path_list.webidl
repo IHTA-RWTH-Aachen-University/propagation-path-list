@@ -152,6 +152,9 @@ dictionary EdgeDiffraction : PropagationAnchorBase
     Vector vertex_end; ///< End vertex of the wedges edge
     required Vector main_wedge_face_normal; ///< Normal of the main wedge polygon face
     required Vector opposite_wedge_face_normal; ///< Normal of the opposite wedge polygon face
+
+    string main_wedge_face_material_id; ///< Identifier of the material of the main wedge face
+    string opposite_wedge_face_material_id; ///< Identifier of the material of the opposite wedge face
 };
 
 ///
