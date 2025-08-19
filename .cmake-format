@@ -223,7 +223,12 @@ with section("parse"):
         'NAMESPACE' : 1,
         'LICENCE' : 1,
         'OUTPUT_HEADER_DIR' : 1,
-        'IN_SOURCE_PATH' : 1
+        'IN_SOURCE_PATH' : 1,
+        'OUTPUT_CPP': 1,
+        'USE_IN_SOURCE': 1,
+        'OUTPUT_PYTHON_PKG': 1,
+        'OUTPUT_SCHEMA': 1,
+        'OUTPUT_SCHEMA_CLASS': 1
       }
     }
   }
