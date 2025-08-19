@@ -53,9 +53,13 @@ generate_data_structures (
 	AUTHOR_MAIL "ppa@akustik.rwth-aachen.de"
 	NAMESPACE "propagation_path_list"
 	LICENCE "Apache License 2.0"
-	OUTPUT_HEADER_DIR "propagation_path_list"
+	OUTPUT_HEADER_DIR "include/propagation_path_list"
 	OUTPUT_CPP "propagation_path_list.hpp"
-	IN_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/include
+	IN_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}
+	USE_IN_SOURCE TRUE
+	OUTPUT_PYTHON_PKG python/
+	OUTPUT_SCHEMA schema/propagation_path_list_schema.json
+	OUTPUT_SCHEMA_CLASS PropagationPathList
 )
 
 # ---Installation---
