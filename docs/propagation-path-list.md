@@ -19,7 +19,7 @@ In its current form, the top level contains three name-value-pairs:
 - **material_database**: `json`-object containing a database with acoustic material specifications used in the geometry.
 
 Not all fields are required to be defined.
-Please refer to the [API documentation](reference\propagation_path_list\index.md) or the IDL for more details.
+Please refer to the [API documentation](reference/propagation_path_list/index.md) or the IDL for more details.
 
 For example:
 

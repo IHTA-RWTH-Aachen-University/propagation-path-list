@@ -31,7 +31,10 @@ repo_name: propagation-path-list
 repo_url: https://git.rwth-aachen.de/ihta/simulation/propagation-path-list
 
 nav:
-  - Home: propagation-path-list.md
+  - Home: index.md
+  - Format description: propagation-path-list.md
+  - Contribution guidelines: contributing.md
+  - Code of conduct: code_of_conduct.md
 
 markdown_extensions:
   - footnotes
@@ -42,6 +45,7 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.superfences
   - md_in_html
+  - pymdownx.snippets
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.superfences:
@@ -56,7 +60,8 @@ plugins:
       full_screen: True
   - redirects:
       redirect_maps:
-        index.md: propagation-path-list.md
+        docs/propagation-path-list.md: propagation-path-list.md
+        contributing/CODE_OF_CONDUCT.md: code_of_conduct.md
   - markdown-exec
   - mkdocstrings:
       handlers: 
