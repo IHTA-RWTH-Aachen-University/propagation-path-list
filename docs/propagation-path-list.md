@@ -8,20 +8,25 @@ A sound path describes the propagation from a sound source to a receiver, includ
 
 ## Concept
 
-The data scheme is based on the *JavaScript Object Notation* (`.json`).
+The data scheme is based on the *JavaScript Object Notation* (`.json`), though other formats could also be used that align with its structure.
 It was chosen since it is human-readable and can represent complex tree-like structures.
 Furthermore, it is widely used and supported by many programming languages.
 
-In its current form, the top level contains two name-value-pairs:
+In its current form, the top level contains three name-value-pairs:
 
 - **propagation_paths**: `json`-array containing PropagationPath objects.
+- **dynamic_propagation_paths**: `json`-array containing `json`-arrays PropagationPath objects.
 - **material_database**: `json`-object containing a database with acoustic material specifications used in the geometry.
+
+Not all fields are required to be defined.
+Please refer to the [API documentation](reference\propagation_path_list\index.md) or the IDL for more details.
 
 For example:
 
 ```json
 {
    "propagation_paths": [ { ... }, { ... } ],
+   "dynamic_propagation_paths": [ [ { ... }, { ... } ], [ { ... } ] ],
    "material_database": { ... }
 }
 ```
@@ -29,33 +34,116 @@ For example:
 The relationships between the elements can be represented like this:
 
 ```mermaid
-flowchart TD;
-    PropagationPathList --> material_database;
-    PropagationPathList --> propagation_paths;
+---
+  config:
+    class:
+      hideEmptyMembersBox: true
+---
+classDiagram
+  class PropagationPathList {
+    +propagation_paths : List~PropagationPath~
+    +dynamic_propagation_paths : List~List~PropagationPath~~
+    +material_database : Map~String, MaterialBase~
+  }
 
-    material_database -->|0...| MaterialBase;
+  class PropagationPath {
+    +identifier : String
+    +propagation_anchors : List~PropagationAnchorBase~
+  }
 
-    propagation_paths -->|0...| PropagationPath;
+   class PropagationAnchorBase {
+      +interaction_point : Vector
+   }
 
-    propagation_path -->|0...| PropagationAnchorBase;
+   class Source {
+      +name : String
+      +directivity_id : String
+      +orientation : Quaternion
+      +sound_power_W : Float
+   }
 
-    PropagationAnchorBase --o Source;
-    PropagationAnchorBase --o Receiver;
-    PropagationAnchorBase --o SpecularReflection;
-    PropagationAnchorBase --o EdgeDiffraction;
-    PropagationAnchorBase --o Inhomogeneity;
-    PropagationAnchorBase --o InhomogeneitySource;
-    PropagationAnchorBase --o InhomogeneityReceiver;
-    PropagationAnchorBase --o InhomogeneitySpecularReflection;
+   class Receiver {
+      +name : String
+      +directivity_id : String
+      +orientation : Quaternion
+   }
 
-    SpecularReflection <--> MaterialBase;
+   class SpecularReflection {
+      +polygon_id : Integer
+      +material_id : String
+      +face_normal : Vector
+   }
+
+   class EdgeDiffraction {
+      +main_wedge_face_id : Integer
+      +opposite_wedge_face_id : Integer
+      +vertex_start : Vector
+      +vertex_end : Vector
+      +main_wedge_face_normal : Vector
+      +opposite_wedge_face_normal : Vector
+      +main_wedge_face_material_id : String
+      +opposite_wedge_face_material_id : String
+   }
+
+   class Inhomogeneity {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class InhomogeneitySource {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class InhomogeneityReceiver {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+      +spreading_loss_db : Float
+   }
+
+   class InhomogeneitySpecularReflection {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class MaterialBase {
+   }
+
+   class ScalarMaterial {
+      +absorption : Float
+      +scattering : Float
+   }
+
+   class ThirdOctaveMaterial {
+      +absorption : List~Float~
+      +scattering : List~Float~
+      +impedance_real : List~Float~
+      +impedance_imag : List~Float~
+   }
+
+   MaterialBase <|-- ScalarMaterial
+   MaterialBase <|-- ThirdOctaveMaterial
+
+   PropagationAnchorBase <|-- Source
+   PropagationAnchorBase <|-- Receiver
+   PropagationAnchorBase <|-- SpecularReflection
+   PropagationAnchorBase <|-- EdgeDiffraction
+   PropagationAnchorBase <|-- Inhomogeneity
+   Source <|-- InhomogeneitySource
+   Receiver <|-- InhomogeneityReceiver
+   SpecularReflection <|-- InhomogeneitySpecularReflection
+
+   PropagationPath o-- "0...*" PropagationAnchorBase
+
+   PropagationPathList o-- "0...*" PropagationPath
+   PropagationPathList o-- "0...*" MaterialBase
 ```
 
 ![Data scheme](./figs/ppl_schema.svg)
 
 ## Material database
 
-The `material_database`-object contains name-value-pairs where the name is the material's name and the value of an object containing information about its acoustic properties.
+The `material_database`-object contains key-value-pairs where the key is the material's name and the value of an object containing information about its acoustic properties.
 
 An example could look like this:
 
@@ -76,8 +164,8 @@ At the moment, it is primarily used for specular reflections.
 Each material has a _type_ member that specifies the type of the material.
 Two types are currently supported:
 
-- `ScalarMaterial`: a material with scalar absorption and scattering values.
-- `ThirdOctaveMaterial`: a material with third-octave absorption, scattering, impedance_real and impedance_imag values.
+- `ScalarMaterial`: a material with scalar `absorption` and `scattering` values.
+- `ThirdOctaveMaterial`: a material with third-octave `absorption`, `scattering`, ` impedance_real` and `impedance_imag` values.
 
 An example of a third-octave `material`-object could look like this:
 
@@ -91,7 +179,7 @@ An example of a third-octave `material`-object could look like this:
 
 ### Scalar material
 
-The scalar material contains scalar floating point values for *absorption* and *scattering*.
+The scalar material contains scalar floating point values for `absorption` and `scattering`.
 
 ```json
 {
@@ -103,7 +191,7 @@ The scalar material contains scalar floating point values for *absorption* and *
 
 ### Third-octave material
 
-In the case of a third-octave material, the properties are given as arrays with third-octave values for *absorption*, *scatter, *impedance_real* and *impedance_imag*.
+In the case of a third-octave material, the properties are given as arrays with third-octave values for `absorption`, `scattering`, `impedance_real` and `impedance_imag`.
 Note, that the length of the arrays must be 31 and that the impedance values are optional.
 
 ```json
@@ -118,11 +206,11 @@ Note, that the length of the arrays must be 31 and that the impedance values are
 
 ## Propagation Path
 
-The value of the top-level *`propagation_paths`* key is a `json`-array containing `propagation_path`-objects.
-Each of the `propagation_path`-objects describes one possible path from a source to a receiver.
+The value of the top-level *`propagation_paths`* and *`dynamic_propagation_paths`* keys is a `json`-array (or `json`-array of an `json`-array ) containing `PropagationPath`-objects.
+Each of the `PropagationPath`-objects describes one possible path from a source to a receiver.
 This could include the direct path or a path that is reflected on a surface and then diffracted around an edge.
 
-Each `propagation_path`-object has an optional *identifier* wich can be used to identify the path with a name and *propagation_anchors*, which is an array of `propagation_anchor`-objects.
+Each `PropagationPath`-object has an `identifier` wich is used to identify the path with a name and `propagation_anchors`, which is an array of `PropagationAnchor`-objects.
 
 ```json
 {
@@ -131,7 +219,7 @@ Each `propagation_path`-object has an optional *identifier* wich can be used to 
 }
 ```
 
-The `propagation_anchor`-object describes an interaction of the sound path with the scene.
+The `PropagationPath`-object describes an interaction of the sound path with the scene.
 For example, the "start" of the sound path at the source is one such interaction.
 As a result, different types of anchor points exist.
 These are:
@@ -145,12 +233,12 @@ These are:
 - **InhomogeneityReceiver**: a receiver in an inhomogeneous medium
 - **InhomogeneitySpecularReflection**: a specular reflection in an inhomogeneous medium
 
-All `propagation_anchor`-object have some common properties.
-The *type*, being one of the above mentioned and an *interaction_point* which describes the 3D point in which the interaction occurs.
+All `PropagationPath`-object have some common properties.
+The `type`, being one of the above mentioned and an `interaction_point` which describes the 3D point in which the interaction occurs.
 
 ```json
 {
-    "anchor_type": "Source", // or Receiver, ...
+    "type": "Source", // or Receiver, ...
     "interaction_point": [ x, y, z ] // in OpenGL Cartesian coordinates
 }
 ```
@@ -158,8 +246,8 @@ The *type*, being one of the above mentioned and an *interaction_point* which de
 ### `Source`
 
 The `Source` anchor point describes the sound source of the scene.
-In addition to the common properties, the sound source can have a *name*, an *orientation* given as a quaternion and an optional *directivity_id* which defines the directivity of the source.
-The value of *directivity_id* is a string which defines the name of the directivity.
+In addition to the common properties, the sound source can have a *`name`*, an *`orientation`* given as a quaternion and an optional *`directivity_id`* which defines the directivity of the source.
+The value of *`directivity_id`* is a string which defines the name of the directivity.
 The `interaction_point` is the position of the sound source.
 
 ```json
@@ -168,14 +256,15 @@ The `interaction_point` is the position of the sound source.
     "type": "Source",
     "name": "Loudspeaker",
     "directivity_id": "Genelec8020c",
-    "orientation": [ x, y, z, w ]
+    "orientation": [ x, y, z, w ],
+    "sound_power_W": 1e-3
 }
 ```
 
 ### `Receiver`
 
 The `Receiver` anchor point describes the sound receiver in the scene.
-It follows the same properties as the `Source`, so *name*, *orientation* and *directivity_id*
+It follows the same properties as the `Source`, so *`name`*, *`orientation`* and *`directivity_id`* but omits the *`sound_power_W`*.
 
 ```json
 {
@@ -191,9 +280,9 @@ It follows the same properties as the `Source`, so *name*, *orientation* and *di
 
 The anchor for specular reflections is the `SpecularReflection` anchor.
 The `interaction_point` is the point where the reflection occurs.
-It specifies an additional *polygon_id* which refers back to the 3D geometry, an optional *face_normal* and an optional *material_id*.
-The *face_normal* should be included if it is known.
-When a *material_id* is given, it must be contained in the `material_database` with the same name as specified in the value of *material_id*.
+It specifies an additional *`polygon_id`* which refers back to the 3D geometry, an optional *`face_normal`* and an optional *`material_id`*.
+The *`face_normal`* should be included if it is known.
+When a *`material_id`* is given, it must be contained in the `material_database` with the same name as specified in the value of *`material_id`*.
 
 ```json
 {
@@ -208,12 +297,14 @@ When a *material_id* is given, it must be contained in the `material_database` w
 ### `EdgeDiffraction`
 
 If a diffraction on an edge occurs, an `EdgeDiffraction` anchor should be used.
-It adds the *main_wedge_face_id* and *opposite_wedge_face_id* properties that refer back to the 3D geometry.
+It adds the *`main_wedge_face_id`* and *`opposite_wedge_face_id`* properties that refer back to the 3D geometry.
 
-*vertex_start* and *vertex_end* are the 3D points that define the edge on which the diffraction occurs.
+*`vertex_start`* and *`vertex_end`* are the 3D points that define the edge (and its length) on which the diffraction occurs.
 Furthermore, the information about the faces that create the wedge on which the diffraction occurs is given.
-As such, *main_wedge_face_id* and *main_wedge_face_normal* define the ID and normal of the face "illuminated" by the previous interaction.
-While *opposite_wedge_face_id* and *opposite_wedge_face_normal* define the ID and normal of the face not "illuminated" by the previous interaction.
+As such, *`main_wedge_face_id`* and *`main_wedge_face_normal`* define the ID and normal of the face from which a right-handed cylindrical coordinate system is defined.
+While *`opposite_wedge_face_id`* and *`opposite_wedge_face_normal`* define the ID and normal of the other face.
+The *`vertex_start`* and *`vertex_end`* define the z-axis of the cylindrical coordinate system.
+Furthermore, the *`main_wedge_face_material_id`* and *`opposite_wedge_face_material_id`* define the material IDs of the respective faces.
 
 ```json
 {
@@ -224,7 +315,9 @@ While *opposite_wedge_face_id* and *opposite_wedge_face_normal* define the ID an
     "main_wedge_face_id": 0,
     "opposite_wedge_face_id": 1,
     "main_wedge_face_normal": [ x, y, z ],
-    "opposite_wedge_face_normal": [ x, y, z ]
+    "opposite_wedge_face_normal": [ x, y, z ],
+    "main_wedge_face_material_id": "material_id",
+    "opposite_wedge_face_material_id": "material_id"
 }
 ```
 
@@ -250,7 +343,7 @@ All anchor types have in common that they have properties for the wavefront norm
 }
 ```
 
-The most basic anchor is `Inhomogeneity` which only has the `interaction_point` as additinal property. The other ones extend the respecitve anchor types for homogeneous media, namely [`Source`](#source), [`SpecularReflection`](#specularreflection) and [`Receiver`](#receiver), with the properties above.
+The most basic anchor is `Inhomogeneity` which only has the `interaction_point` as additional property. The other ones extend the respective anchor types for homogeneous media, namely [`Source`](#source), [`SpecularReflection`](#specularreflection) and [`Receiver`](#receiver), with the properties above.
 
 Since, the well-known distance law does not hold in such media, the spreading loss must be calculated by other means, e.g. using the Blokhintzev invariant.
 Broadly spoken, the spreading loss depends on the density of the sound paths at the receiver.

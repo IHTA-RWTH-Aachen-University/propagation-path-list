@@ -1,0 +1,49 @@
+<mxfile host="Electron" modified="2025-08-27T13:11:56.710Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/23.1.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="lQC0SKx0ZFQebNTb3PmZ" version="23.1.5" type="device">
+  <diagram name="Page-1" id="ffbNNSML0wONZUIxde0C">
+    <mxGraphModel dx="989" dy="582" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-1" value="&amp;nbsp; Propagation Path List" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=#ECEDED;strokeColor=#000000;strokeWidth=4;align=left;labelPosition=center;verticalLabelPosition=middle;verticalAlign=top;horizontal=1;textDirection=ltr;fontStyle=1;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="320" y="40" width="490" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-2" value="&amp;nbsp; Propagation Paths" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;align=left;verticalAlign=top;fillColor=#CFD1D2;" parent="1" vertex="1">
+          <mxGeometry x="330" y="70" width="470" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-3" value="&amp;nbsp; Material Data Base" style="rounded=1;whiteSpace=wrap;html=1;arcSize=33;align=left;fillColor=#7A6FAC;fontColor=#FFFFFF;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="330" y="420" width="470" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-4" value="&amp;nbsp; Path" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;align=left;verticalAlign=top;fillColor=#9C9E9F;" parent="1" vertex="1">
+          <mxGeometry x="340" y="100" width="200" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-6" value="&lt;font style=&quot;font-size: 19px;&quot;&gt;&lt;b&gt;...&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="760" y="215" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-7" value="&amp;nbsp; Path" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;align=left;verticalAlign=top;fillColor=#9C9E9F;" parent="1" vertex="1">
+          <mxGeometry x="550" y="100" width="200" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-8" value="Source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00549F;fontColor=#FFFFFF;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="350" y="130" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-9" value="Receiver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CC071E;fontColor=#FFFFFF;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="350" y="200" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-11" value="Source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00549F;fontColor=#FFFFFF;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="560" y="130" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-12" value="Reflection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6A800;fontColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="560" y="200" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-13" value="Diffraction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#57AB27;fontColor=#FFFFFF;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="560" y="270" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="JHtrh2UIBTkGEfW5CtKd-14" value="&lt;font style=&quot;font-size: 19px;&quot;&gt;&lt;b&gt;...&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;horizontal=0;" parent="1" vertex="1">
+          <mxGeometry x="630" y="330" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="3lBvPOHWi9kznYLM0rDq-1" value="&amp;nbsp; Dynamic&amp;nbsp; Propagation Paths" style="rounded=1;whiteSpace=wrap;html=1;arcSize=33;align=left;fillColor=#CFD1D2;fontColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="330" y="380" width="470" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
