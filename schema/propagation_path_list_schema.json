@@ -1,603 +1,615 @@
 {
-    "$defs": {
-      "EdgeDiffraction": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "main_wedge_face_id": {
-            "title": "Main Wedge Face Id",
-            "type": "integer"
-          },
-          "opposite_wedge_face_id": {
-            "title": "Opposite Wedge Face Id",
-            "type": "integer"
-          },
-          "vertex_start": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Vertex Start",
-            "type": "array"
-          },
-          "vertex_end": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Vertex End",
-            "type": "array"
-          },
-          "main_wedge_face_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Main Wedge Face Normal",
-            "type": "array"
-          },
-          "opposite_wedge_face_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Opposite Wedge Face Normal",
-            "type": "array"
-          },
-          "type": {
-            "const": "EdgeDiffraction",
-            "default": "EdgeDiffraction",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "interaction_point",
-          "main_wedge_face_id",
-          "opposite_wedge_face_id",
-          "vertex_start",
-          "vertex_end",
-          "main_wedge_face_normal",
-          "opposite_wedge_face_normal"
-        ],
-        "title": "EdgeDiffraction",
-        "type": "object"
-      },
-      "Inhomogeneity": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "wavefront_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Wavefront Normal",
-            "type": "array"
-          },
-          "time_stamp": {
-            "title": "Time Stamp",
+  "$defs": {
+    "EdgeDiffraction": {
+      "description": "Edge diffraction anchor\n\nThe edge diffraction anchor is a point in space where sound is diffracted around an edge.\nThe diffraction is assumed to be caused by a wedge-shaped edge.\n\nThe main wedge face is defined to be the face that is illuminated by the previous propagation anchor.\n\nTodo:\n    Do we separate outer and inner edge diffraction?",
+      "properties": {
+        "interaction_point": {
+          "items": {
             "type": "number"
           },
-          "type": {
-            "const": "Inhomogeneity",
-            "default": "Inhomogeneity",
-            "title": "Type"
-          }
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
         },
-        "required": [
-          "interaction_point",
-          "wavefront_normal",
-          "time_stamp"
-        ],
-        "title": "Inhomogeneity",
-        "type": "object"
-      },
-      "InhomogeneityReceiver": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "directivity_id": {
-            "title": "Directivity Id",
-            "type": "string"
-          },
-          "orientation": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 4,
-            "minItems": 4,
-            "title": "Orientation",
-            "type": "array"
-          },
-          "type": {
-            "const": "InhomogeneityReceiver",
-            "default": "InhomogeneityReceiver",
-            "title": "Type"
-          },
-          "wavefront_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Wavefront Normal",
-            "type": "array"
-          },
-          "time_stamp": {
-            "title": "Time Stamp",
-            "type": "number"
-          },
-          "spreading_loss_db": {
-            "title": "Spreading Loss Db",
-            "type": "number"
-          }
+        "type": {
+          "const": "EdgeDiffraction",
+          "default": "EdgeDiffraction",
+          "title": "Type",
+          "type": "string"
         },
-        "required": [
-          "interaction_point",
-          "name",
-          "directivity_id",
-          "orientation",
-          "wavefront_normal",
-          "time_stamp",
-          "spreading_loss_db"
-        ],
-        "title": "InhomogeneityReceiver",
-        "type": "object"
-      },
-      "InhomogeneitySource": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "directivity_id": {
-            "title": "Directivity Id",
-            "type": "string"
-          },
-          "orientation": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 4,
-            "minItems": 4,
-            "title": "Orientation",
-            "type": "array"
-          },
-          "type": {
-            "const": "InhomogeneitySource",
-            "default": "InhomogeneitySource",
-            "title": "Type"
-          },
-          "wavefront_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Wavefront Normal",
-            "type": "array"
-          },
-          "time_stamp": {
-            "title": "Time Stamp",
-            "type": "number"
-          }
+        "main_wedge_face_id": {
+          "title": "Main Wedge Face Id",
+          "type": "integer"
         },
-        "required": [
-          "interaction_point",
-          "name",
-          "directivity_id",
-          "orientation",
-          "wavefront_normal",
-          "time_stamp"
-        ],
-        "title": "InhomogeneitySource",
-        "type": "object"
-      },
-      "InhomogeneitySpecularReflection": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "polygon_id": {
-            "title": "Polygon Id",
-            "type": "integer"
-          },
-          "material_id": {
-            "title": "Material Id",
-            "type": "string"
-          },
-          "face_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Face Normal",
-            "type": "array"
-          },
-          "type": {
-            "const": "InhomogeneitySpecularReflection",
-            "default": "InhomogeneitySpecularReflection",
-            "title": "Type"
-          },
-          "wavefront_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Wavefront Normal",
-            "type": "array"
-          },
-          "time_stamp": {
-            "title": "Time Stamp",
-            "type": "number"
-          }
+        "opposite_wedge_face_id": {
+          "title": "Opposite Wedge Face Id",
+          "type": "integer"
         },
-        "required": [
-          "interaction_point",
-          "polygon_id",
-          "material_id",
-          "face_normal",
-          "wavefront_normal",
-          "time_stamp"
-        ],
-        "title": "InhomogeneitySpecularReflection",
-        "type": "object"
-      },
-      "MaterialBase": {
-        "properties": {},
-        "title": "MaterialBase",
-        "type": "object"
-      },
-      "PropagationAnchorBase": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          }
-        },
-        "required": [
-          "interaction_point"
-        ],
-        "title": "PropagationAnchorBase",
-        "type": "object"
-      },
-      "PropagationPath": {
-        "properties": {
-          "identifier": {
-            "title": "Identifier",
-            "type": "string"
-          },
-          "propagation_anchors": {
-            "items": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Source"
-                },
-                {
-                  "$ref": "#/$defs/Receiver"
-                },
-                {
-                  "$ref": "#/$defs/SpecularReflection"
-                },
-                {
-                  "$ref": "#/$defs/EdgeDiffraction"
-                },
-                {
-                  "$ref": "#/$defs/Inhomogeneity"
-                },
-                {
-                  "$ref": "#/$defs/InhomogeneitySource"
-                },
-                {
-                  "$ref": "#/$defs/InhomogeneityReceiver"
-                },
-                {
-                  "$ref": "#/$defs/InhomogeneitySpecularReflection"
-                },
-                {
-                  "$ref": "#/$defs/PropagationAnchorBase"
-                }
-              ]
-            },
-            "title": "Propagation Anchors",
-            "type": "array"
-          }
-        },
-        "required": [
-          "identifier",
-          "propagation_anchors"
-        ],
-        "title": "PropagationPath",
-        "type": "object"
-      },
-      "Receiver": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "directivity_id": {
-            "title": "Directivity Id",
-            "type": "string"
-          },
-          "orientation": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 4,
-            "minItems": 4,
-            "title": "Orientation",
-            "type": "array"
-          },
-          "type": {
-            "const": "Receiver",
-            "default": "Receiver",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "interaction_point",
-          "name",
-          "directivity_id",
-          "orientation"
-        ],
-        "title": "Receiver",
-        "type": "object"
-      },
-      "ScalarMaterial": {
-        "properties": {
-          "absorption": {
-            "title": "Absorption",
-            "type": "number"
-          },
-          "scattering": {
-            "title": "Scattering",
-            "type": "number"
-          },
-          "type": {
-            "const": "ScalarMaterial",
-            "default": "ScalarMaterial",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "absorption",
-          "scattering"
-        ],
-        "title": "ScalarMaterial",
-        "type": "object"
-      },
-      "Source": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "directivity_id": {
-            "title": "Directivity Id",
-            "type": "string"
-          },
-          "orientation": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 4,
-            "minItems": 4,
-            "title": "Orientation",
-            "type": "array"
-          },
-          "type": {
-            "const": "Source",
-            "default": "Source",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "interaction_point",
-          "name",
-          "directivity_id",
-          "orientation"
-        ],
-        "title": "Source",
-        "type": "object"
-      },
-      "SpecularReflection": {
-        "properties": {
-          "interaction_point": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Interaction Point",
-            "type": "array"
-          },
-          "polygon_id": {
-            "title": "Polygon Id",
-            "type": "integer"
-          },
-          "material_id": {
-            "title": "Material Id",
-            "type": "string"
-          },
-          "face_normal": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 3,
-            "minItems": 3,
-            "title": "Face Normal",
-            "type": "array"
-          },
-          "type": {
-            "const": "SpecularReflection",
-            "default": "SpecularReflection",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "interaction_point",
-          "polygon_id",
-          "material_id",
-          "face_normal"
-        ],
-        "title": "SpecularReflection",
-        "type": "object"
-      },
-      "ThirdOctaveMaterial": {
-        "properties": {
-          "absorption": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 31,
-            "minItems": 31,
-            "title": "Absorption",
-            "type": "array"
-          },
-          "scattering": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 31,
-            "minItems": 31,
-            "title": "Scattering",
-            "type": "array"
-          },
-          "impedance_real": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 31,
-            "minItems": 31,
-            "title": "Impedance Real",
-            "type": "array"
-          },
-          "impedance_imag": {
-            "items": {
-              "type": "number"
-            },
-            "maxItems": 31,
-            "minItems": 31,
-            "title": "Impedance Imag",
-            "type": "array"
-          },
-          "type": {
-            "const": "ThirdOctaveMaterial",
-            "default": "ThirdOctaveMaterial",
-            "title": "Type"
-          }
-        },
-        "required": [
-          "absorption",
-          "scattering",
-          "impedance_real",
-          "impedance_imag"
-        ],
-        "title": "ThirdOctaveMaterial",
-        "type": "object"
-      }
-    },
-    "properties": {
-      "propagation_paths": {
-        "items": {
-          "$ref": "#/$defs/PropagationPath"
-        },
-        "title": "Propagation Paths",
-        "type": "array"
-      },
-      "material_database": {
-        "additionalProperties": {
+        "vertex_start": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ScalarMaterial"
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
             },
             {
-              "$ref": "#/$defs/ThirdOctaveMaterial"
-            },
-            {
-              "$ref": "#/$defs/MaterialBase"
+              "type": "null"
             }
-          ]
+          ],
+          "default": null,
+          "title": "Vertex Start"
         },
-        "title": "Material Database",
-        "type": "object"
-      }
+        "vertex_end": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertex End"
+        },
+        "main_wedge_face_normal": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Main Wedge Face Normal",
+          "type": "array"
+        },
+        "opposite_wedge_face_normal": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Opposite Wedge Face Normal",
+          "type": "array"
+        },
+        "main_wedge_face_material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Main Wedge Face Material Id"
+        },
+        "opposite_wedge_face_material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opposite Wedge Face Material Id"
+        }
+      },
+      "required": [
+        "interaction_point",
+        "main_wedge_face_id",
+        "opposite_wedge_face_id",
+        "main_wedge_face_normal",
+        "opposite_wedge_face_normal"
+      ],
+      "title": "EdgeDiffraction",
+      "type": "object"
     },
-    "required": [
-      "propagation_paths",
-      "material_database"
-    ],
-    "title": "PropagationPathList",
-    "type": "object"
-  }
+    "Inhomogeneity": {
+      "description": "Inhomogeneity anchor\n\nThis serves both as the base class for all inhomogeneity types and as a generic inhomogeneity anchor.",
+      "properties": {
+        "interaction_point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
+        },
+        "type": {
+          "const": "Inhomogeneity",
+          "default": "Inhomogeneity",
+          "title": "Type",
+          "type": "string"
+        },
+        "wavefront_normal": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Wavefront Normal",
+          "type": "array"
+        },
+        "time_stamp": {
+          "title": "Time Stamp",
+          "type": "number"
+        }
+      },
+      "required": [
+        "interaction_point",
+        "wavefront_normal",
+        "time_stamp"
+      ],
+      "title": "Inhomogeneity",
+      "type": "object"
+    },
+    "MaterialBase": {
+      "description": "Base class for all acoustic materials that can be stored in the `material_database`",
+      "properties": {
+        "type": {
+          "const": "MaterialBase",
+          "default": "MaterialBase",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "MaterialBase",
+      "type": "object"
+    },
+    "PropagationAnchorBase": {
+      "description": "Base class for all propagation anchors",
+      "properties": {
+        "interaction_point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
+        },
+        "type": {
+          "const": "PropagationAnchorBase",
+          "default": "PropagationAnchorBase",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "interaction_point"
+      ],
+      "title": "PropagationAnchorBase",
+      "type": "object"
+    },
+    "PropagationPath": {
+      "description": "Container of PropagationAnchors representing a propagation path.",
+      "properties": {
+        "identifier": {
+          "title": "Identifier",
+          "type": "string"
+        },
+        "propagation_anchors": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "EdgeDiffraction": "#/$defs/EdgeDiffraction",
+                "Inhomogeneity": "#/$defs/Inhomogeneity",
+                "PropagationAnchorBase": "#/$defs/PropagationAnchorBase",
+                "Receiver": "#/$defs/Receiver",
+                "Source": "#/$defs/Source",
+                "SpecularReflection": "#/$defs/SpecularReflection"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Source"
+              },
+              {
+                "$ref": "#/$defs/Receiver"
+              },
+              {
+                "$ref": "#/$defs/SpecularReflection"
+              },
+              {
+                "$ref": "#/$defs/EdgeDiffraction"
+              },
+              {
+                "$ref": "#/$defs/Inhomogeneity"
+              },
+              {
+                "$ref": "#/$defs/PropagationAnchorBase"
+              }
+            ]
+          },
+          "title": "Propagation Anchors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "identifier",
+        "propagation_anchors"
+      ],
+      "title": "PropagationPath",
+      "type": "object"
+    },
+    "Receiver": {
+      "description": "Receiver anchor\n\nThe receiver anchor is a point in space where sound is received.\nIt is assumed to be a point receiver, i.e. it has no spatial extent.",
+      "properties": {
+        "interaction_point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
+        },
+        "type": {
+          "const": "Receiver",
+          "default": "Receiver",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "directivity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Directivity Id"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation"
+        }
+      },
+      "required": [
+        "interaction_point",
+        "name"
+      ],
+      "title": "Receiver",
+      "type": "object"
+    },
+    "ScalarMaterial": {
+      "description": "Acoustic material with scalar absorption and scattering coefficients",
+      "properties": {
+        "type": {
+          "const": "ScalarMaterial",
+          "default": "ScalarMaterial",
+          "title": "Type",
+          "type": "string"
+        },
+        "absorption": {
+          "title": "Absorption",
+          "type": "number"
+        },
+        "scattering": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scattering"
+        }
+      },
+      "required": [
+        "absorption"
+      ],
+      "title": "ScalarMaterial",
+      "type": "object"
+    },
+    "Source": {
+      "description": "Source anchor\n\nThe source anchor is a point in space where sound is emitted.\nIt is assumed to be a point source, i.e. it has no spatial extent.",
+      "properties": {
+        "interaction_point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
+        },
+        "type": {
+          "const": "Source",
+          "default": "Source",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "directivity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Directivity Id"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation"
+        },
+        "sound_power_W": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sound Power W"
+        }
+      },
+      "required": [
+        "interaction_point",
+        "name"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SpecularReflection": {
+      "description": "Specular reflection anchor\n\nThe specular reflection anchor is a point in space where sound is reflected from a surface.\nThe reflection is assumed to be specular, i.e. the angle of incidence is equal to the angle of reflection.",
+      "properties": {
+        "interaction_point": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Interaction Point",
+          "type": "array"
+        },
+        "type": {
+          "const": "SpecularReflection",
+          "default": "SpecularReflection",
+          "title": "Type",
+          "type": "string"
+        },
+        "polygon_id": {
+          "title": "Polygon Id",
+          "type": "integer"
+        },
+        "material_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Id"
+        },
+        "face_normal": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face Normal"
+        }
+      },
+      "required": [
+        "interaction_point",
+        "polygon_id"
+      ],
+      "title": "SpecularReflection",
+      "type": "object"
+    },
+    "ThirdOctaveMaterial": {
+      "description": "Acoustic material with frequency-dependent absorption and scattering coefficients.\n\nThe absorption and scattering coefficients are stored as magnitude spectra, which are defined for the 1/3 octave band center frequencies.",
+      "properties": {
+        "type": {
+          "const": "ThirdOctaveMaterial",
+          "default": "ThirdOctaveMaterial",
+          "title": "Type",
+          "type": "string"
+        },
+        "absorption": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 31,
+          "minItems": 31,
+          "title": "Absorption",
+          "type": "array"
+        },
+        "scattering": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 31,
+              "minItems": 31,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scattering"
+        },
+        "impedance_real": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 31,
+              "minItems": 31,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impedance Real"
+        },
+        "impedance_imag": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 31,
+              "minItems": 31,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impedance Imag"
+        }
+      },
+      "required": [
+        "absorption"
+      ],
+      "title": "ThirdOctaveMaterial",
+      "type": "object"
+    }
+  },
+  "description": "Top-level data structure for the propagation path list\n\nThe propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.\nThe propagation anchors can be of type\n- Source\n- Receiver\n- SpecularReflection\n- EdgeDiffraction\n- Inhomogeneity\n- InhomogeneitySource\n- InhomogeneityReceiver\n- InhomogeneitySpecularReflection\n\nThe propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.\nThe material database is optional, and can be used to store materials that are used by the propagation anchors.\nThe material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.",
+  "properties": {
+    "propagation_paths": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/PropagationPath"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Propagation Paths"
+    },
+    "dynamic_propagation_paths": {
+      "anyOf": [
+        {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/PropagationPath"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dynamic Propagation Paths"
+    },
+    "material_database": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "discriminator": {
+              "mapping": {
+                "MaterialBase": "#/$defs/MaterialBase",
+                "ScalarMaterial": "#/$defs/ScalarMaterial",
+                "ThirdOctaveMaterial": "#/$defs/ThirdOctaveMaterial"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ScalarMaterial"
+              },
+              {
+                "$ref": "#/$defs/ThirdOctaveMaterial"
+              },
+              {
+                "$ref": "#/$defs/MaterialBase"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Material Database"
+    }
+  },
+  "title": "PropagationPathList",
+  "type": "object"
+}
