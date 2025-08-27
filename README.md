@@ -31,4 +31,7 @@ This data scheme is based on the initial ideas of Jonas Stienen and Armin Erraji
 
 ## Publications
 
-- t.b.d.
+_P. Palenda, P. Schäfer and M. Vorländer_<br>
+___Open-Source Exchange Format for Sound Paths in Interactive Simulations___<br>
+Fortschritte der Akustik - DAGA 2024, __2024__<br>
+[https://pub.dega-akustik.de/DAGA_2024/files/upload/paper/52.pdf](https://pub.dega-akustik.de/DAGA_2024/files/upload/paper/52.pdf){target="_blank"}
