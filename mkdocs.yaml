@@ -10,6 +10,8 @@ theme:
     - navigation.top
   palette:
     - scheme: oldVA
+  logo: figs/PPL_logo.svg
+  favicon: figs/PPL_logo.svg
   icon:
     repo: fontawesome/brands/gitlab
 
