@@ -1,3 +1,23 @@
+[tool.hatch.envs.default]
+path = ".hatch"
+detached = true
+dependencies = [
+  "mkdocs",
+  "mkdocs-material",
+  "mkdocstrings[python]>=0.18",
+  "black",
+  "docstr-coverage",
+  "mkdocs-api-autonav",
+  "markdown-exec",
+  "mkdocs-redirects",
+  "mkdocs-panzoom-plugin"
+]
+[tool.hatch.envs.default.scripts]
+build = "mkdocs build"
+serve = "mkdocs serve"
+build-artifacts = "mkdocs build --no-directory-urls"
+# doc-cov = "docstr-coverage src/egret -b docs --skip-init"
+
 [tool.black]
 target-version = ["py37"]
 line-length = 120
