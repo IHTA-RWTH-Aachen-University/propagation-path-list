@@ -36,7 +36,7 @@ nav:
   - Home: index.md
   - Format description: propagation-path-list.md
   - Contribution guidelines: contributing.md
-  - Code of conduct: code_of_conduct.md
+  - Code of conduct: CODE_OF_CONDUCT.md
 
 markdown_extensions:
   - footnotes
@@ -60,9 +60,6 @@ plugins:
   - panzoom:
       always_show_hint: true
       full_screen: True
-  - redirects:
-      redirect_maps:
-        CODE_OF_CONDUCT.md: code_of_conduct.html
   - markdown-exec
   - mkdocstrings:
       handlers: 
