@@ -32,7 +32,7 @@ Provide detailed information about the issue, including steps to reproduce it if
 
 ## Code of Conduct
 
-Please adhere to our [project's Code of Conduct](./CODE_OF_CONDUCT) in all interactions and contributions.
+Please adhere to our [project's Code of Conduct](CODE_OF_CONDUCT.md) in all interactions and contributions.
 
 ## Licensing
 

@@ -60,10 +60,9 @@ plugins:
   - panzoom:
       always_show_hint: true
       full_screen: True
-  # - redirects:
-  #     redirect_maps:
-  #       docs/propagation-path-list.md: propagation-path-list.md
-  #       contributing/CODE_OF_CONDUCT.md: code_of_conduct.md
+  - redirects:
+      redirect_maps:
+        CODE_OF_CONDUCT.md: code_of_conduct.html
   - markdown-exec
   - mkdocstrings:
       handlers: 
