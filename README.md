@@ -1,13 +1,7 @@
 # propagation-path-list
 
 This repository contains the definition for the **Propagation Path List** data scheme.
-It uses the widely used [JSON](https://www.json.org/json-en.html) format to represent the data.
-The scheme stores information about propagation paths between sources and receivers for acoustic propagation.
-Please refer to the [documentation](docs/propagation-path-list) for a more detailed description of the scheme.
-In addition to the schema definition, implementations for some programming languages are also provided.
-
-Please note that the repository is currently under development, and the content may be subject to minor changes.
-An effort will be made to keep the data structures stable, but the documentation and the provided language bindings may be updated.
+Please refer to the [schema documentation](docs/propagation-path-list.md) or the [documentation website](https://ihta.pages.rwth-aachen.de/simulation/propagation-path-list/) for a more detailed description.
 
 ## Schema
 
@@ -22,7 +16,7 @@ The defined objects can be used directly, or a translation to other data structu
 ## Support and Contribution
 
 If you have any questions or suggestions or want to contribute to the project, please feel free to contact us through the [issue tracker](https://git.rwth-aachen.de/ihta/simulation/propagation-path-list/-/issues) or via e-mail.
-You can also checkout our [CONTRIBUTING](./CONTRIBUTING) file for more information on how to contribute to the project.
+You can also checkout our [CONTRIBUTING](CONTRIBUTING.md) file for more information on how to contribute to the project.
 We are looking forward to your feedback and contributions.
 
 ## Acknowledgment
