@@ -1,3 +1,23 @@
+[tool.hatch.envs.default]
+path = ".hatch"
+detached = true
+dependencies = [
+  "mkdocs",
+  "mkdocs-material",
+  "mkdocstrings[python]>=0.18",
+  "black",
+  "docstr-coverage",
+  "mkdocs-api-autonav",
+  "markdown-exec",
+  "mkdocs-redirects",
+  "mkdocs-panzoom-plugin",
+  "bump-my-version==1.2.1",
+]
+[tool.hatch.envs.default.scripts]
+build = "mkdocs build"
+serve = "mkdocs serve"
+build-artifacts = "mkdocs build --no-directory-urls"
+
 [tool.black]
 target-version = ["py37"]
 line-length = 120
@@ -51,14 +71,33 @@ unfixable = [
   # Don't touch unused imports
   "F401",
 ]
-exclude = [
-  "*/vanet/_vanet_grpc.py",
-  "examples/*"
-]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
 
-[tool.ruff.lint.per-file-ignores]
-# Tests can use magic values, assertions, and relative imports
-"tests/**/*" = ["PLR2004", "S101", "TID252"]
+[tool.bumpversion]
+current_version = "0.0.1"
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{major}.{minor}.{patch}"]
+search = "{current_version}"
+replace = "{new_version}"
+regex = false
+ignore_missing_version = false
+ignore_missing_files = false
+tag = true
+sign_tags = false
+tag_name = "v{new_version}"
+tag_message = "Bump version: {current_version} → {new_version}"
+allow_dirty = true
+commit = true
+message = "Bump version: {current_version} → {new_version}"
+moveable_tags = []
+commit_args = "-i CHANGELOG.md"
+setup_hooks = []
+post_commit_hooks = []
+pre_commit_hooks = ["hatch run py scripts/advance_changelog.py"]
+
+[[tool.bumpversion.files]]
+filename = "CMakeLists.txt"
+search = "VERSION {current_version}"
+replace = "VERSION {new_version}"

@@ -27,10 +27,9 @@ option (DEVELOPER_MODE "Build in developer mode" OFF)
 CPMAddPackage (
 	NAME poly-scribe
 	GITHUB_REPOSITORY pingelit/poly-scribe
-	GIT_TAG main
+	GIT_TAG v1.0.0
 )
 
-set_target_properties (cereal PROPERTIES FOLDER "external_libs")
 set_target_properties (poly-scribe PROPERTIES FOLDER "external_libs")
 
 # ---Library---
@@ -42,6 +41,8 @@ target_include_directories (
 	${PROJECT_NAME} INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>
 )
 
+target_compile_features (${PROJECT_NAME} INTERFACE cxx_std_20)
+
 # ---Generate Data Structures---
 
 generate_data_structures (
@@ -52,9 +53,13 @@ generate_data_structures (
 	AUTHOR_MAIL "ppa@akustik.rwth-aachen.de"
 	NAMESPACE "propagation_path_list"
 	LICENCE "Apache License 2.0"
-	OUTPUT_HEADER_DIR "propagation_path_list"
+	OUTPUT_HEADER_DIR "include/propagation_path_list"
 	OUTPUT_CPP "propagation_path_list.hpp"
-	IN_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/include
+	IN_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}
+	USE_IN_SOURCE TRUE
+	OUTPUT_PYTHON_PKG python/
+	OUTPUT_SCHEMA schema/propagation_path_list_schema.json
+	OUTPUT_SCHEMA_CLASS PropagationPathList
 )
 
 # ---Installation---

@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adapted to `poly-scribe` version 1.0.0 (!4)
+
 ### Added
 
-- format specification for C++, Python and CMake
+- Better documentation using mkdocs (!4)
+- Version bumping (!4)
+- Format specification for C++, Python and CMake
 - `CONTRIBUTION.md` and `CODE_OF_CONDUCT.md` file
 - `CHANGELOG.md` file
 - Python implementation of the data scheme
