@@ -11,7 +11,7 @@ FetchContent_MakeAvailable (IHTACMakeCommon)
 project (
 	propagation_path_list
 	LANGUAGES CXX
-	VERSION 1.0.0
+	VERSION 1.0.1
 )
 
 init_project ()
