@@ -27,7 +27,7 @@ option (DEVELOPER_MODE "Build in developer mode" OFF)
 CPMAddPackage (
 	NAME poly-scribe
 	GITHUB_REPOSITORY pingelit/poly-scribe
-	GIT_TAG v1.0.0
+	GIT_TAG v1.0.1
 )
 
 set_target_properties (poly-scribe PROPERTIES FOLDER "external_libs")
