@@ -4,33 +4,6 @@ typedef [Size=31] sequence<double> MagnitudeSpectra;
 typedef ObservableArray<PropagationPath> PathList;
 
 ///
-/// Top-level data structure for the propagation path list
-///
-/// The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
-/// The propagation anchors can be of type
-/// - Source
-/// - Receiver
-/// - SpecularReflection
-/// - EdgeDiffraction
-/// - Inhomogeneity
-/// - InhomogeneitySource
-/// - InhomogeneityReceiver
-/// - InhomogeneitySpecularReflection
-///
-/// The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
-/// The material database is optional, and can be used to store materials that are used by the propagation anchors.
-/// The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
-///
-dictionary PropagationPathList
-{
-    PathList propagation_paths; ///< List of propagation paths
-
-    ObservableArray<PathList> dynamic_propagation_paths; ///< List of dynamic propagation paths
-
-    record<ByteString, MaterialBase> material_database; ///< Optional material database storing MaterialBase objects
-};
-
-///
 /// Container of PropagationAnchors representing a propagation path.
 ///
 dictionary PropagationPath
@@ -233,4 +206,31 @@ dictionary ThirdOctaveMaterial : MaterialBase
     MagnitudeSpectra scattering; ///< Scattering coefficient, defined for the 1/3 octave band center frequencies
     MagnitudeSpectra impedance_real; ///< Real part of the material impedance, defined for the 1/3 octave band center frequencies, optional
     MagnitudeSpectra impedance_imag; ///< Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional
+};
+
+///
+/// Top-level data structure for the propagation path list
+///
+/// The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
+/// The propagation anchors can be of type
+/// - Source
+/// - Receiver
+/// - SpecularReflection
+/// - EdgeDiffraction
+/// - Inhomogeneity
+/// - InhomogeneitySource
+/// - InhomogeneityReceiver
+/// - InhomogeneitySpecularReflection
+///
+/// The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
+/// The material database is optional, and can be used to store materials that are used by the propagation anchors.
+/// The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
+///
+dictionary PropagationPathList
+{
+    PathList propagation_paths; ///< List of propagation paths
+
+    ObservableArray<PathList> dynamic_propagation_paths; ///< List of dynamic propagation paths
+
+    record<ByteString, MaterialBase> material_database; ///< Optional material database storing MaterialBase objects
 };
