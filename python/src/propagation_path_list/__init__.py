@@ -4,7 +4,7 @@ from typing import (Annotated, Any, Dict, List, Literal, Optional, Tuple, Type,
 
 import cbor2
 from annotated_types import Len
-from pydantic import BaseModel, Field, JsonValue
+from pydantic import BaseModel, Field
 from pydantic_yaml import parse_yaml_file_as, to_yaml_file
 from strenum import StrEnum
 
@@ -77,13 +77,13 @@ class Source(PropagationAnchorBase):
 
     name: str
     """
-    Name of the source
+    Name of the receiver
     """
     directivity_id: Optional[str] = None
     """
     Identifier of the directivity pattern
 
-    This is the identifier of the directivity pattern that is used by the source.
+    This is the identifier of the directivity pattern that is used by the receiver.
     Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
 
     Todo:
@@ -316,11 +316,11 @@ class ScalarMaterial(MaterialBase):
 
     absorption: float
     """
-    Absorption coefficient, applied to all frequencies
+    Absorption coefficient, defined for the 1/3 octave band center frequencies
     """
     scattering: Optional[float] = None
     """
-    Scattering coefficient, applied to all frequencies
+    Scattering coefficient, defined for the 1/3 octave band center frequencies
     """
     type: Literal["ScalarMaterial"] = "ScalarMaterial"
     """

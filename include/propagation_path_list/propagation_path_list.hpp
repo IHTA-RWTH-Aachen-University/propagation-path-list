@@ -84,13 +84,13 @@ namespace propagation_path_list {
     struct Source {
         // Inherited from PropagationAnchorBase
         ///
-        /// \brief Name of the source
+        /// \brief Name of the receiver
         ///
         std::string name;
         ///
         /// \brief Identifier of the directivity pattern
         ///
-        /// This is the identifier of the directivity pattern that is used by the source.
+        /// This is the identifier of the directivity pattern that is used by the receiver.
         /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
         /// 
         /// Todo:
@@ -272,13 +272,13 @@ namespace propagation_path_list {
         ///
         double time_stamp;
         ///
-        /// \brief Name of the source
+        /// \brief Name of the receiver
         ///
         std::string name;
         ///
         /// \brief Identifier of the directivity pattern
         ///
-        /// This is the identifier of the directivity pattern that is used by the source.
+        /// This is the identifier of the directivity pattern that is used by the receiver.
         /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
         /// 
         /// Todo:
@@ -396,11 +396,11 @@ namespace propagation_path_list {
     struct ScalarMaterial {
         // Inherited from MaterialBase
         ///
-        /// \brief Absorption coefficient, applied to all frequencies
+        /// \brief Absorption coefficient, defined for the 1/3 octave band center frequencies
         ///
         double absorption;
         ///
-        /// \brief Scattering coefficient, applied to all frequencies
+        /// \brief Scattering coefficient, defined for the 1/3 octave band center frequencies
         ///
         std::optional<double> scattering;
     };
