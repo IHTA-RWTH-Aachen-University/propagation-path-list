@@ -4,7 +4,7 @@ from typing import (Annotated, Any, Dict, List, Literal, Optional, Tuple, Type,
 
 import cbor2
 from annotated_types import Len
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, JsonValue
 from pydantic_yaml import parse_yaml_file_as, to_yaml_file
 from strenum import StrEnum
 
@@ -15,48 +15,6 @@ Vector = Annotated[List[float], Len(min_length=3, max_length=3)]
 Quaternion = Annotated[List[float], Len(min_length=4, max_length=4)]
 MagnitudeSpectra = Annotated[List[float], Len(min_length=31, max_length=31)]
 PathList = List["PropagationPath"]
-
-
-class PropagationPathList(BaseModel):
-    """
-    Top-level data structure for the propagation path list
-
-    The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
-    The propagation anchors can be of type
-    - Source
-    - Receiver
-    - SpecularReflection
-    - EdgeDiffraction
-    - Inhomogeneity
-    - InhomogeneitySource
-    - InhomogeneityReceiver
-    - InhomogeneitySpecularReflection
-
-    The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
-    The material database is optional, and can be used to store materials that are used by the propagation anchors.
-    The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
-    """
-
-    propagation_paths: Optional["PathList"] = None
-    """
-    List of propagation paths
-    """
-    dynamic_propagation_paths: Optional[List["PathList"]] = None
-    """
-    List of dynamic propagation paths
-    """
-    material_database: Optional[
-        Dict[
-            str,
-            Annotated[
-                Union["ScalarMaterial", "ThirdOctaveMaterial", "MaterialBase"],
-                Field(discriminator="type"),
-            ],
-        ]
-    ] = None
-    """
-    Optional material database storing MaterialBase objects
-    """
 
 
 class PropagationPath(BaseModel):
@@ -119,13 +77,13 @@ class Source(PropagationAnchorBase):
 
     name: str
     """
-    Name of the receiver
+    Name of the source
     """
     directivity_id: Optional[str] = None
     """
     Identifier of the directivity pattern
 
-    This is the identifier of the directivity pattern that is used by the receiver.
+    This is the identifier of the directivity pattern that is used by the source.
     Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
 
     Todo:
@@ -358,11 +316,11 @@ class ScalarMaterial(MaterialBase):
 
     absorption: float
     """
-    Absorption coefficient, defined for the 1/3 octave band center frequencies
+    Absorption coefficient, applied to all frequencies
     """
     scattering: Optional[float] = None
     """
-    Scattering coefficient, defined for the 1/3 octave band center frequencies
+    Scattering coefficient, applied to all frequencies
     """
     type: Literal["ScalarMaterial"] = "ScalarMaterial"
     """
@@ -399,7 +357,48 @@ class ThirdOctaveMaterial(MaterialBase):
     """
 
 
-PropagationPathList.model_rebuild()
+class PropagationPathList(BaseModel):
+    """
+    Top-level data structure for the propagation path list
+
+    The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
+    The propagation anchors can be of type
+    - Source
+    - Receiver
+    - SpecularReflection
+    - EdgeDiffraction
+    - Inhomogeneity
+    - InhomogeneitySource
+    - InhomogeneityReceiver
+    - InhomogeneitySpecularReflection
+
+    The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
+    The material database is optional, and can be used to store materials that are used by the propagation anchors.
+    The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
+    """
+
+    propagation_paths: Optional["PathList"] = None
+    """
+    List of propagation paths
+    """
+    dynamic_propagation_paths: Optional[List["PathList"]] = None
+    """
+    List of dynamic propagation paths
+    """
+    material_database: Optional[
+        Dict[
+            str,
+            Annotated[
+                Union["ScalarMaterial", "ThirdOctaveMaterial", "MaterialBase"],
+                Field(discriminator="type"),
+            ],
+        ]
+    ] = None
+    """
+    Optional material database storing MaterialBase objects
+    """
+
+
 PropagationPath.model_rebuild()
 PropagationAnchorBase.model_rebuild()
 Source.model_rebuild()
@@ -413,6 +412,7 @@ InhomogeneitySpecularReflection.model_rebuild()
 MaterialBase.model_rebuild()
 ScalarMaterial.model_rebuild()
 ThirdOctaveMaterial.model_rebuild()
+PropagationPathList.model_rebuild()
 
 
 def load(model_type: Type[T], file: Union[Path, str]) -> T:

@@ -16,7 +16,6 @@
 namespace propagation_path_list {
 
     // Forward declarations
-    struct PropagationPathList;
     struct PropagationPath;
     struct PropagationAnchorBase;
     struct Source;
@@ -30,6 +29,7 @@ namespace propagation_path_list {
     struct MaterialBase;
     struct ScalarMaterial;
     struct ThirdOctaveMaterial;
+    struct PropagationPathList;
 
 
     using Vector = std::array<double, 3>;
@@ -42,39 +42,6 @@ namespace propagation_path_list {
     using Receiver_t = rfl::TaggedUnion<"type", Receiver, InhomogeneityReceiver>;
     using SpecularReflection_t = rfl::TaggedUnion<"type", SpecularReflection, InhomogeneitySpecularReflection>;
     using MaterialBase_t = rfl::TaggedUnion<"type", MaterialBase, ScalarMaterial, ThirdOctaveMaterial>;
-
-    ///
-    /// \brief Top-level data structure for the propagation path list
-    ///
-    /// The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
-    /// The propagation anchors can be of type
-    /// - Source
-    /// - Receiver
-    /// - SpecularReflection
-    /// - EdgeDiffraction
-    /// - Inhomogeneity
-    /// - InhomogeneitySource
-    /// - InhomogeneityReceiver
-    /// - InhomogeneitySpecularReflection
-    /// 
-    /// The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
-    /// The material database is optional, and can be used to store materials that are used by the propagation anchors.
-    /// The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
-    ///
-    struct PropagationPathList {
-        ///
-        /// \brief List of propagation paths
-        ///
-        std::optional<PathList> propagation_paths;
-        ///
-        /// \brief List of dynamic propagation paths
-        ///
-        std::optional<std::vector<PathList>> dynamic_propagation_paths;
-        ///
-        /// \brief Optional material database storing MaterialBase objects
-        ///
-        std::optional<std::unordered_map<std::string, MaterialBase_t>> material_database;
-    };
 
     ///
     /// \brief Container of PropagationAnchors representing a propagation path.
@@ -117,13 +84,13 @@ namespace propagation_path_list {
     struct Source {
         // Inherited from PropagationAnchorBase
         ///
-        /// \brief Name of the receiver
+        /// \brief Name of the source
         ///
         std::string name;
         ///
         /// \brief Identifier of the directivity pattern
         ///
-        /// This is the identifier of the directivity pattern that is used by the receiver.
+        /// This is the identifier of the directivity pattern that is used by the source.
         /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
         /// 
         /// Todo:
@@ -305,13 +272,13 @@ namespace propagation_path_list {
         ///
         double time_stamp;
         ///
-        /// \brief Name of the receiver
+        /// \brief Name of the source
         ///
         std::string name;
         ///
         /// \brief Identifier of the directivity pattern
         ///
-        /// This is the identifier of the directivity pattern that is used by the receiver.
+        /// This is the identifier of the directivity pattern that is used by the source.
         /// Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.
         /// 
         /// Todo:
@@ -429,11 +396,11 @@ namespace propagation_path_list {
     struct ScalarMaterial {
         // Inherited from MaterialBase
         ///
-        /// \brief Absorption coefficient, defined for the 1/3 octave band center frequencies
+        /// \brief Absorption coefficient, applied to all frequencies
         ///
         double absorption;
         ///
-        /// \brief Scattering coefficient, defined for the 1/3 octave band center frequencies
+        /// \brief Scattering coefficient, applied to all frequencies
         ///
         std::optional<double> scattering;
     };
@@ -461,6 +428,39 @@ namespace propagation_path_list {
         /// \brief Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional
         ///
         std::optional<MagnitudeSpectra> impedance_imag;
+    };
+
+    ///
+    /// \brief Top-level data structure for the propagation path list
+    ///
+    /// The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
+    /// The propagation anchors can be of type
+    /// - Source
+    /// - Receiver
+    /// - SpecularReflection
+    /// - EdgeDiffraction
+    /// - Inhomogeneity
+    /// - InhomogeneitySource
+    /// - InhomogeneityReceiver
+    /// - InhomogeneitySpecularReflection
+    /// 
+    /// The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
+    /// The material database is optional, and can be used to store materials that are used by the propagation anchors.
+    /// The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.
+    ///
+    struct PropagationPathList {
+        ///
+        /// \brief List of propagation paths
+        ///
+        std::optional<PathList> propagation_paths;
+        ///
+        /// \brief List of dynamic propagation paths
+        ///
+        std::optional<std::vector<PathList>> dynamic_propagation_paths;
+        ///
+        /// \brief Optional material database storing MaterialBase objects
+        ///
+        std::optional<std::unordered_map<std::string, MaterialBase_t>> material_database;
     };
 
 }  // namespace propagation_path_list
