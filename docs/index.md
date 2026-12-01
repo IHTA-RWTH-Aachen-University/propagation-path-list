@@ -18,7 +18,7 @@ The defined objects can be used directly, or a translation to other data structu
 
 ## Support and Contribution
 
-If you have any questions or suggestions or want to contribute to the project, please feel free to contact us through the [issue tracker](https://git.rwth-aachen.de/ihta/simulation/propagation-path-list/-/issues) or via e-mail.
+If you have any questions or suggestions or want to contribute to the project, please feel free to contact us through the [issue tracker](https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list/issues) or via e-mail.
 You can also checkout our [CONTRIBUTING](contributing.md) file for more information on how to contribute to the project.
 We are looking forward to your feedback and contributions.
 
