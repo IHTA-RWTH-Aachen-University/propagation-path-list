@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Minor changes to add Unix support (!5)
+- Minor changes to add Unix support (#4)
 
 ## [1.0.1] - 2026-08-13
 
@@ -17,12 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Adapted to `poly-scribe` version 1.0.0 (!4)
+- Adapted to `poly-scribe` version 1.0.0 (#5)
 
 ### Added
 
-- Better documentation using mkdocs (!4)
-- Version bumping (!4)
+- Better documentation using mkdocs (#5)
+- Version bumping (#5)
 - Format specification for C++, Python and CMake
 - `CONTRIBUTION.md` and `CODE_OF_CONDUCT.md` file
 - `CHANGELOG.md` file
