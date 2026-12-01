@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Gitlab CI pipeline (#9)
+
 ### Changed
 
 - Minor changes to add Unix support (#4)
+- Adapt to GitHub links and refs (#9)
 
 ## [1.0.1] - 2026-08-13
 
