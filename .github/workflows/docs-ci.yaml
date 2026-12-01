@@ -1,0 +1,69 @@
+name: Docs CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  changelog-updated:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check CHANGELOG.md
+        continue-on-error: true # GitLab's allow_failure: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- CHANGELOG.md; then
+            echo "::warning::CHANGELOG.md was not updated"
+            exit 1
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then exit "$result"; fi
+            echo "CHANGELOG.md was updated"
+          fi
+
+  doc-build:
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12' # Adjust to your project's Python version.
+
+      - name: Install Hatch
+        run: python -m pip install hatch
+
+      - name: Build MkDocs site
+        env:
+          DOCS_BASE_URL: ${{ vars.DOCS_BASE_URL }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          : "${DOCS_BASE_URL:?Set the DOCS_BASE_URL repository variable}"
+
+          export SITE_URL="${DOCS_BASE_URL%/}/"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            export SITE_URL="${SITE_URL}pr/${PR_NUMBER}/"
+          fi
+
+          hatch run build-artifacts
+          test -f site/index.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/
+          if-no-files-found: error
+          retention-days: 14
