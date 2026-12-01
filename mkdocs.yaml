@@ -13,7 +13,7 @@ theme:
   logo: figs/PPL_Logo.svg
   favicon: figs/PPL_Logo.svg
   icon:
-    repo: fontawesome/brands/gitlab
+    repo: fontawesome/brands/github
 
 extra_css:
   - css/custom.css
@@ -25,12 +25,12 @@ extra:
     - icon: fontawesome/solid/globe
       link: http://www.akustik.rwth-aachen.de
       name: IHTA website
-    - icon: fontawesome/brands/gitlab
-      link: https://git.rwth-aachen.de/ihta/simulation/propagation-path-list
-      name: gitlab repository
+    - icon: fontawesome/brands/github
+      link: https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list
+      name: GitHub repository
 
 repo_name: propagation-path-list
-repo_url: https://git.rwth-aachen.de/ihta/simulation/propagation-path-list
+repo_url: https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list
 
 nav:
   - Home: index.md
