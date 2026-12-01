@@ -49,14 +49,6 @@ jobs:
           DOCS_BASE_URL: ${{ vars.DOCS_BASE_URL }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          set -euo pipefail
-          : "${DOCS_BASE_URL:?Set the DOCS_BASE_URL repository variable}"
-
-          export SITE_URL="${DOCS_BASE_URL%/}/"
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            export SITE_URL="${SITE_URL}pr/${PR_NUMBER}/"
-          fi
-
           hatch run build-artifacts
           test -f site/index.html
 
