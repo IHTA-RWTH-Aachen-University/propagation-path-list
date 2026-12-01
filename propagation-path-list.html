@@ -1,0 +1,1578 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="contributing.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="figs/PPL_Logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Format description - propagation-path-list</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="css/custom.css">
+    
+      <link rel="stylesheet" href="assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="oldVA" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#propagation-path-list-file-format" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="propagation-path-list" class="md-header__button md-logo" aria-label="propagation-path-list" data-md-component="logo">
+      
+  <img src="figs/PPL_Logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            propagation-path-list
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Format description
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="oldVA" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    propagation-path-list
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="propagation-path-list" class="md-nav__button md-logo" aria-label="propagation-path-list" data-md-component="logo">
+      
+  <img src="figs/PPL_Logo.svg" alt="logo">
+
+    </a>
+    propagation-path-list
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    propagation-path-list
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Format description
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="propagation-path-list.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Format description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#material-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Material database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Material database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scalar-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scalar material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-octave-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third-octave material
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagation Path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propagation Path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specularreflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpecularReflection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edgediffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EdgeDiffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anchor-types-for-propagation-in-inhomogeneous-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor types for propagation in inhomogeneous media
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#only-direct-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only direct sound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#direct-sound-and-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct sound and reflection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One diffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contributing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CODE_OF_CONDUCT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="reference/propagation_path_list/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#material-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Material database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Material database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scalar-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scalar material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-octave-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third-octave material
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagation Path
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propagation Path">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specularreflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpecularReflection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edgediffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EdgeDiffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anchor-types-for-propagation-in-inhomogeneous-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor types for propagation in inhomogeneous media
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#only-direct-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only direct sound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#direct-sound-and-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direct sound and reflection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One diffraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="propagation-path-list-file-format">Propagation Path List File Format</h1>
+<p>The <strong>propagation path list</strong> file is designed as an open exchange format for sound propagation based on sound paths.
+Geometric acoustics typically determine these sound paths.
+A sound path describes the propagation from a sound source to a receiver, including interaction with a geometry.</p>
+<div class="toc">
+<ul>
+<li><a href="#propagation-path-list-file-format">Propagation Path List File Format</a><ul>
+<li><a href="#concept">Concept</a></li>
+<li><a href="#material-database">Material database</a><ul>
+<li><a href="#scalar-material">Scalar material</a></li>
+<li><a href="#third-octave-material">Third-octave material</a></li>
+</ul>
+</li>
+<li><a href="#propagation-path">Propagation Path</a><ul>
+<li><a href="#source">Source</a></li>
+<li><a href="#receiver">Receiver</a></li>
+<li><a href="#specularreflection">SpecularReflection</a></li>
+<li><a href="#edgediffraction">EdgeDiffraction</a></li>
+<li><a href="#anchor-types-for-propagation-in-inhomogeneous-media">Anchor types for propagation in inhomogeneous media</a></li>
+</ul>
+</li>
+<li><a href="#general-notes">General notes</a></li>
+<li><a href="#examples">Examples</a><ul>
+<li><a href="#only-direct-sound">Only direct sound</a></li>
+<li><a href="#direct-sound-and-reflection">Direct sound and reflection</a></li>
+<li><a href="#one-diffraction">One diffraction</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="concept">Concept</h2>
+<p>The data scheme is based on the <em>JavaScript Object Notation</em> (<code>.json</code>), though other formats could also be used that align with its structure.
+It was chosen since it is human-readable and can represent complex tree-like structures.
+Furthermore, it is widely used and supported by many programming languages.</p>
+<p>In its current form, the top level contains three name-value-pairs:</p>
+<ul>
+<li><strong>propagation_paths</strong>: <code>json</code>-array containing PropagationPath objects.</li>
+<li><strong>dynamic_propagation_paths</strong>: <code>json</code>-array containing <code>json</code>-arrays PropagationPath objects.</li>
+<li><strong>material_database</strong>: <code>json</code>-object containing a database with acoustic material specifications used in the geometry.</li>
+</ul>
+<p>Not all fields are required to be defined.
+Please refer to the <a href="reference/propagation_path_list/index.html">API documentation</a> or the IDL for more details.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">   </span><span class="nt">"propagation_paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">   </span><span class="nt">"dynamic_propagation_paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">],</span>
+<span class="w">   </span><span class="nt">"material_database"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The relationships between the elements can be represented like this:</p>
+<div class="panzoom-box" data-key="alt" id="panzoom0" oncontextmenu="return false;">
+    
+    <nav class="panzoom-nav">
+    <button class="panzoom-reset panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M125.7 160l50.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L48 224c-17.7 0-32-14.3-32-32L16 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 51.2L97.6 97.6c87.5-87.5 229.3-87.5 316.8 0s87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3s-163.8-62.5-226.3 0L125.7 160z"></path>
+    </svg>
+</button><button class="panzoom-max panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 32C14.3 32 0 46.3 0 64l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96z"></path>
+    </svg>
+</button><button class="panzoom-min panzoom-button panzoom-hidden">
+    <svg class="panzoom-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="M160 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0c17.7 0 32-14.3 32-32l0-96zM32 320c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0 0 64c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32l-96 0zM352 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-64zM320 320c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-64 64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0z"></path>
+    </svg>
+</button>
+    </nav>
+    <pre class="mermaid"><code>---
+  config:
+    class:
+      hideEmptyMembersBox: true
+---
+classDiagram
+  class PropagationPathList {
+    +propagation_paths : List~PropagationPath~
+    +dynamic_propagation_paths : List~List~PropagationPath~~
+    +material_database : Map~String, MaterialBase~
+  }
+
+  class PropagationPath {
+    +identifier : String
+    +propagation_anchors : List~PropagationAnchorBase~
+  }
+
+   class PropagationAnchorBase {
+      +interaction_point : Vector
+   }
+
+   class Source {
+      +name : String
+      +directivity_id : String
+      +orientation : Quaternion
+      +sound_power_W : Float
+   }
+
+   class Receiver {
+      +name : String
+      +directivity_id : String
+      +orientation : Quaternion
+   }
+
+   class SpecularReflection {
+      +polygon_id : Integer
+      +material_id : String
+      +face_normal : Vector
+   }
+
+   class EdgeDiffraction {
+      +main_wedge_face_id : Integer
+      +opposite_wedge_face_id : Integer
+      +vertex_start : Vector
+      +vertex_end : Vector
+      +main_wedge_face_normal : Vector
+      +opposite_wedge_face_normal : Vector
+      +main_wedge_face_material_id : String
+      +opposite_wedge_face_material_id : String
+   }
+
+   class Inhomogeneity {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class InhomogeneitySource {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class InhomogeneityReceiver {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+      +spreading_loss_db : Float
+   }
+
+   class InhomogeneitySpecularReflection {
+      +wavefront_normal : Vector
+      +time_stamp : Float
+   }
+
+   class MaterialBase {
+   }
+
+   class ScalarMaterial {
+      +absorption : Float
+      +scattering : Float
+   }
+
+   class ThirdOctaveMaterial {
+      +absorption : List~Float~
+      +scattering : List~Float~
+      +impedance_real : List~Float~
+      +impedance_imag : List~Float~
+   }
+
+   MaterialBase &lt;|-- ScalarMaterial
+   MaterialBase &lt;|-- ThirdOctaveMaterial
+
+   PropagationAnchorBase &lt;|-- Source
+   PropagationAnchorBase &lt;|-- Receiver
+   PropagationAnchorBase &lt;|-- SpecularReflection
+   PropagationAnchorBase &lt;|-- EdgeDiffraction
+   PropagationAnchorBase &lt;|-- Inhomogeneity
+   Source &lt;|-- InhomogeneitySource
+   Receiver &lt;|-- InhomogeneityReceiver
+   SpecularReflection &lt;|-- InhomogeneitySpecularReflection
+
+   PropagationPath o-- "0...*" PropagationAnchorBase
+
+   PropagationPathList o-- "0...*" PropagationPath
+   PropagationPathList o-- "0...*" MaterialBase</code></pre> 
+    <div class="panzoom-info-box panzoom-info-box-bottom">
+Hold "Alt" / "Option" to enable pan &amp; zoom
+</div>
+</div>
+<p><img alt="Data scheme" src="figs/ppl_schema.svg" /></p>
+<h2 id="material-database">Material database</h2>
+<p>The <code>material_database</code>-object contains key-value-pairs where the key is the material's name and the value of an object containing information about its acoustic properties.</p>
+<p>An example could look like this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"material_database"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"concrete"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">          </span><span class="c1">// Material with the name "concrete"</span>
+<span class="w">        </span><span class="nt">"acoustic_ceiling"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1">// Material with the name "acoustic_ceiling"</span>
+<span class="w">        </span><span class="err">...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>material</code>-object contains the properties of the material needed for acoustic modeling.
+At the moment, it is primarily used for specular reflections.
+Each material has a <em>type</em> member that specifies the type of the material.
+Two types are currently supported:</p>
+<ul>
+<li><code>ScalarMaterial</code>: a material with scalar <code>absorption</code> and <code>scattering</code> values.</li>
+<li><code>ThirdOctaveMaterial</code>: a material with third-octave <code>absorption</code>, <code>scattering</code>, <code>impedance_real</code> and <code>impedance_imag</code> values.</li>
+</ul>
+<p>An example of a third-octave <code>material</code>-object could look like this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ThirdOctaveMaterial"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"absorption"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"scattering"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="scalar-material">Scalar material</h3>
+<p>The scalar material contains scalar floating point values for <code>absorption</code> and <code>scattering</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"absorption"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"scattering"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="third-octave-material">Third-octave material</h3>
+<p>In the case of a third-octave material, the properties are given as arrays with third-octave values for <code>absorption</code>, <code>scattering</code>, <code>impedance_real</code> and <code>impedance_imag</code>.
+Note, that the length of the arrays must be 31 and that the impedance values are optional.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"absorption"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"scattering"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"impedance_real"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"impedance_imag"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="propagation-path">Propagation Path</h2>
+<p>The value of the top-level <em><code>propagation_paths</code></em> and <em><code>dynamic_propagation_paths</code></em> keys is a <code>json</code>-array (or <code>json</code>-array of an <code>json</code>-array ) containing <code>PropagationPath</code>-objects.
+Each of the <code>PropagationPath</code>-objects describes one possible path from a source to a receiver.
+This could include the direct path or a path that is reflected on a surface and then diffracted around an edge.</p>
+<p>Each <code>PropagationPath</code>-object has an <code>identifier</code> wich is used to identify the path with a name and <code>propagation_anchors</code>, which is an array of <code>PropagationAnchor</code>-objects.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"propagation_anchors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>PropagationPath</code>-object describes an interaction of the sound path with the scene.
+For example, the "start" of the sound path at the source is one such interaction.
+As a result, different types of anchor points exist.
+These are:</p>
+<ul>
+<li><strong>Source</strong>: the sound source</li>
+<li><strong>Receiver</strong>:  the sound receiver</li>
+<li><strong>SpecularReflection</strong>: a specular reflection on a surface</li>
+<li><strong>EdgeDiffraction</strong>: a diffraction on an edge</li>
+<li><strong>Inhomogeneity</strong>: a point in an inhomogeneous medium</li>
+<li><strong>InhomogeneitySource</strong>: a source in an inhomogeneous medium</li>
+<li><strong>InhomogeneityReceiver</strong>: a receiver in an inhomogeneous medium</li>
+<li><strong>InhomogeneitySpecularReflection</strong>: a specular reflection in an inhomogeneous medium</li>
+</ul>
+<p>All <code>PropagationPath</code>-object have some common properties.
+The <code>type</code>, being one of the above mentioned and an <code>interaction_point</code> which describes the 3D point in which the interaction occurs.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span><span class="w"> </span><span class="c1">// or Receiver, ...</span>
+<span class="w">    </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="c1">// in OpenGL Cartesian coordinates</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="source"><code>Source</code></h3>
+<p>The <code>Source</code> anchor point describes the sound source of the scene.
+In addition to the common properties, the sound source can have a <em><code>name</code></em>, an <em><code>orientation</code></em> given as a quaternion and an optional <em><code>directivity_id</code></em> which defines the directivity of the source.
+The value of <em><code>directivity_id</code></em> is a string which defines the name of the directivity.
+The <code>interaction_point</code> is the position of the sound source.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Genelec8020c"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="p">,</span><span class="w"> </span><span class="err">w</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"sound_power_W"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-3</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="receiver"><code>Receiver</code></h3>
+<p>The <code>Receiver</code> anchor point describes the sound receiver in the scene.
+It follows the same properties as the <code>Source</code>, so <em><code>name</code></em>, <em><code>orientation</code></em> and <em><code>directivity_id</code></em> but omits the <em><code>sound_power_W</code></em>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Receiver"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Genelec8020c"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="p">,</span><span class="w"> </span><span class="err">w</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="specularreflection"><code>SpecularReflection</code></h3>
+<p>The anchor for specular reflections is the <code>SpecularReflection</code> anchor.
+The <code>interaction_point</code> is the point where the reflection occurs.
+It specifies an additional <em><code>polygon_id</code></em> which refers back to the 3D geometry, an optional <em><code>face_normal</code></em> and an optional <em><code>material_id</code></em>.
+The <em><code>face_normal</code></em> should be included if it is known.
+When a <em><code>material_id</code></em> is given, it must be contained in the <code>material_database</code> with the same name as specified in the value of <em><code>material_id</code></em>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SpecularReflection"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"polygon_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"material_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acoustic_ceiling"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="edgediffraction"><code>EdgeDiffraction</code></h3>
+<p>If a diffraction on an edge occurs, an <code>EdgeDiffraction</code> anchor should be used.
+It adds the <em><code>main_wedge_face_id</code></em> and <em><code>opposite_wedge_face_id</code></em> properties that refer back to the 3D geometry.</p>
+<p><em><code>vertex_start</code></em> and <em><code>vertex_end</code></em> are the 3D points that define the edge (and its length) on which the diffraction occurs.
+Furthermore, the information about the faces that create the wedge on which the diffraction occurs is given.
+As such, <em><code>main_wedge_face_id</code></em> and <em><code>main_wedge_face_normal</code></em> define the ID and normal of the face from which a right-handed cylindrical coordinate system is defined.
+While <em><code>opposite_wedge_face_id</code></em> and <em><code>opposite_wedge_face_normal</code></em> define the ID and normal of the other face.
+The <em><code>vertex_start</code></em> and <em><code>vertex_end</code></em> define the z-axis of the cylindrical coordinate system.
+Furthermore, the <em><code>main_wedge_face_material_id</code></em> and <em><code>opposite_wedge_face_material_id</code></em> define the material IDs of the respective faces.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EdgeDiffraction"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"vertex_start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"vertex_end"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"main_wedge_face_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"opposite_wedge_face_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"main_wedge_face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"opposite_wedge_face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">x</span><span class="p">,</span><span class="w"> </span><span class="err">y</span><span class="p">,</span><span class="w"> </span><span class="err">z</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"main_wedge_face_material_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"material_id"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"opposite_wedge_face_material_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"material_id"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="anchor-types-for-propagation-in-inhomogeneous-media">Anchor types for propagation in inhomogeneous media</h3>
+<p>In inhomogeneous (moving) media sound paths are usually curved and the speed of sound is not constant.
+Thus, the sound path is approximated using a series of points with a time stamp and the propagation direction (wavefront normal) as meta data.
+The time stamp usually refers to the time travelled since the sound wave was emitted by the source.
+In total, the presented format provides four anchor types.</p>
+<ul>
+<li><code>Inhomogeneity</code></li>
+<li><code>InhomogeneitySource</code></li>
+<li><code>InhomogeneitySpecularReflection</code></li>
+<li><code>InhomogeneityReceiver</code></li>
+</ul>
+<p>All anchor types have in common that they have properties for the wavefront normal and propagation time <em>t</em> as discussed above:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"wavefront_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">x</span><span class="w"> </span><span class="err">y</span><span class="w"> </span><span class="err">z</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"time_stamp"</span><span class="p">:</span><span class="w"> </span><span class="kc">t</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The most basic anchor is <code>Inhomogeneity</code> which only has the <code>interaction_point</code> as additional property. The other ones extend the respective anchor types for homogeneous media, namely <a href="#source"><code>Source</code></a>, <a href="#specularreflection"><code>SpecularReflection</code></a> and <a href="#receiver"><code>Receiver</code></a>, with the properties above.</p>
+<p>Since, the well-known distance law does not hold in such media, the spreading loss must be calculated by other means, e.g. using the Blokhintzev invariant.
+Broadly spoken, the spreading loss depends on the density of the sound paths at the receiver.
+Since it cannot be derived by a single sound path alone, it must be determined during the sound path simulation process.
+Thus, the <code>inhomogeneity_receiver</code> anchor has additional property storing the spreading loss factor <em>g</em> (usually &lt; 1.0 for source-receiver distances above 1 m).
+To avoid numerical issues it is stored in dB meaning 20 log10(<em>g</em>).
+Here, is an example for a spreading loss factor of 0.5:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="err">...</span>
+<span class="w">    </span><span class="nt">"spreading_loss_db"</span><span class="p">:</span><span class="w"> </span><span class="mi">-6</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="general-notes">General notes</h2>
+<p>The coordinate system used in a <strong>propagation path list</strong> file is the OpenGL coordinate system.
+This means a right-handed, y-up coordinate system with 1 meter as the unit.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="only-direct-sound">Only direct sound</h3>
+<details>
+
+<summary markdown="span">Example propagation path list with only direct sound.</summary>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">   </span><span class="nt">"material_database"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">   </span><span class="nt">"propagation_paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"propagation_anchors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker_Genelec8020c_1x1"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">-2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Receiver"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Omnidirectional"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IdealMicrophone"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+<h3 id="direct-sound-and-reflection">Direct sound and reflection</h3>
+<details>
+
+<summary markdown="span">Example propagation path list with direct sound and a floor reflection.</summary>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">   </span><span class="nt">"material_database"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"mat_Tiles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"absorption"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mf">0.00200</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00200</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00200</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00300</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00499</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00499</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00600</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00800</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01400</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01300</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02199</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02400</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02300</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02600</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02300</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02899</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03200</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02899</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03700</span>
+<span class="w">         </span><span class="p">],</span>
+<span class="w">         </span><span class="nt">"impedanceImag"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mf">-1039759.125</span><span class="p">,</span><span class="w"> </span><span class="mf">-883068.9375</span><span class="p">,</span><span class="w"> </span><span class="mf">-745630.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-626006.4375</span><span class="p">,</span><span class="w"> </span><span class="mf">-531668.1875</span><span class="p">,</span><span class="w"> </span><span class="mf">-451546.5625</span><span class="p">,</span><span class="w"> </span><span class="mf">-376898.875</span><span class="p">,</span><span class="w"> </span><span class="mf">-320100.75</span><span class="p">,</span><span class="w"> </span><span class="mf">-271862.03125</span><span class="p">,</span><span class="w"> </span><span class="mf">-232254.375</span><span class="p">,</span><span class="w"> </span><span class="mf">-192722.640625</span><span class="p">,</span><span class="w"> </span><span class="mf">-163679.625</span><span class="p">,</span><span class="w"> </span><span class="mf">-138204.875</span><span class="p">,</span><span class="w"> </span><span class="mf">-116032.2734375</span><span class="p">,</span><span class="w"> </span><span class="mf">-98546.375</span><span class="p">,</span><span class="w"> </span><span class="mf">-83208.828125</span><span class="p">,</span><span class="w"> </span><span class="mf">-69859.3984375</span><span class="p">,</span><span class="w"> </span><span class="mf">-59331.6875</span><span class="p">,</span><span class="w"> </span><span class="mf">-50390.48828125</span><span class="p">,</span><span class="w"> </span><span class="mf">-42060.15625</span><span class="p">,</span><span class="w"> </span><span class="mf">-35721.75</span><span class="p">,</span><span class="w"> </span><span class="mf">-30338.53515625</span><span class="p">,</span><span class="w"> </span><span class="mf">-25616.7109375</span><span class="p">,</span><span class="w"> </span><span class="mf">-21506.94921875</span><span class="p">,</span><span class="w"> </span><span class="mf">-18265.8828125</span><span class="p">,</span><span class="w"> </span><span class="mf">-15334.03125</span><span class="p">,</span><span class="w"> </span><span class="mf">-12948.66015625</span><span class="p">,</span><span class="w"> </span><span class="mf">-10997.31640625</span><span class="p">,</span><span class="w"> </span><span class="mf">-9340.0361328125</span><span class="p">,</span><span class="w"> </span><span class="mf">-7795.98291015625</span><span class="p">,</span><span class="w"> </span><span class="mf">-6621.1396484375</span>
+<span class="w">         </span><span class="p">],</span>
+<span class="w">         </span><span class="nt">"impedanceReal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mf">929766.5625</span><span class="p">,</span><span class="w"> </span><span class="mf">785848.8125</span><span class="p">,</span><span class="w"> </span><span class="mf">660241.625</span><span class="p">,</span><span class="w"> </span><span class="mf">551479.375</span><span class="p">,</span><span class="w"> </span><span class="mf">466142.28125</span><span class="p">,</span><span class="w"> </span><span class="mf">394020.3125</span><span class="p">,</span><span class="w"> </span><span class="mf">327171.21875</span><span class="p">,</span><span class="w"> </span><span class="mf">276570.0</span><span class="p">,</span><span class="w"> </span><span class="mf">233804.75</span><span class="p">,</span><span class="w"> </span><span class="mf">198860.25</span><span class="p">,</span><span class="w"> </span><span class="mf">164161.71875</span><span class="p">,</span><span class="w"> </span><span class="mf">138803.75</span><span class="p">,</span><span class="w"> </span><span class="mf">116672.0703125</span><span class="p">,</span><span class="w"> </span><span class="mf">97508.421875</span><span class="p">,</span><span class="w"> </span><span class="mf">82472.234375</span><span class="p">,</span><span class="w"> </span><span class="mf">69349.09375</span><span class="p">,</span><span class="w"> </span><span class="mf">57985.86328125</span><span class="p">,</span><span class="w"> </span><span class="mf">49070.046875</span><span class="p">,</span><span class="w"> </span><span class="mf">41534.9140625</span><span class="p">,</span><span class="w"> </span><span class="mf">34550.67578125</span><span class="p">,</span><span class="w"> </span><span class="mf">29263.978515625</span><span class="p">,</span><span class="w"> </span><span class="mf">24795.966796875</span><span class="p">,</span><span class="w"> </span><span class="mf">20896.416015625</span><span class="p">,</span><span class="w"> </span><span class="mf">17519.826171875</span><span class="p">,</span><span class="w"> </span><span class="mf">14870.486328125</span><span class="p">,</span><span class="w"> </span><span class="mf">12486.0361328125</span><span class="p">,</span><span class="w"> </span><span class="mf">10556.046875</span><span class="p">,</span><span class="w"> </span><span class="mf">8985.1015625</span><span class="p">,</span><span class="w"> </span><span class="mf">7657.42919921875</span><span class="p">,</span><span class="w"> </span><span class="mf">6426.82373046875</span><span class="p">,</span><span class="w"> </span><span class="mf">5495.31982421875</span>
+<span class="w">         </span><span class="p">],</span>
+<span class="w">         </span><span class="nt">"scatter"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05400</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05999</span><span class="p">,</span><span class="w"> </span><span class="mf">0.06800</span><span class="p">,</span><span class="w"> </span><span class="mf">0.07599</span><span class="p">,</span><span class="w"> </span><span class="mf">0.08500</span><span class="p">,</span><span class="w"> </span><span class="mf">0.09499</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10800</span><span class="p">,</span><span class="w"> </span><span class="mf">0.12099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.13500</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15199</span><span class="p">,</span><span class="w"> </span><span class="mf">0.17100</span><span class="p">,</span><span class="w"> </span><span class="mf">0.19099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.21500</span><span class="p">,</span><span class="w"> </span><span class="mf">0.24099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.27000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.30199</span><span class="p">,</span><span class="w"> </span><span class="mf">0.34099</span><span class="p">,</span><span class="w"> </span><span class="mf">0.38199</span>
+<span class="w">         </span><span class="p">],</span>
+<span class="w">         </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ThirdOctaveMaterial"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="nt">"propagation_paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"propagation_anchors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker_Genelec8020c_1x1"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">-2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Receiver"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Omnidirectional"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IdealMicrophone"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"propagation_anchors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker_Genelec8020c_1x1"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">-2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SpecularReflection"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"material_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mat_Tiles"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"polygon_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Receiver"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Omnidirectional"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IdealMicrophone"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+<h3 id="one-diffraction">One diffraction</h3>
+<details>
+
+<summary markdown="span">Example propagation path list with a diffraction.</summary>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">   </span><span class="nt">"material_database"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">   </span><span class="nt">"propagation_paths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"propagation_anchors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker_Genelec8020c_1x1"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">-2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">-1</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Loudspeaker"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EdgeDiffraction"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">2.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"main_wedge_face_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"main_wedge_face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">-1.0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"opposite_wedge_face_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"opposite_wedge_face_normal"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"vertex_end"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"vertex_start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Receiver"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"directivity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Omnidirectional"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"interaction_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="mi">2</span>
+<span class="w">               </span><span class="p">],</span>
+<span class="w">               </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IdealMicrophone"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">                  </span><span class="mf">1.0</span>
+<span class="w">               </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024-present Pascal Palenda & Institute for Hearing Technology and Acoustics (IHTA), RWTH Aachen University
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="http://www.akustik.rwth-aachen.de" target="_blank" rel="noopener" title="IHTA website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.path", "navigation.indexes", "search.suggest", "search.highlight", "navigation.top"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="assets/_markdown_exec_pyodide.js"></script>
+      
+        <script src="assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>

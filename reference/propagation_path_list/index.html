@@ -1,0 +1,5469 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../CODE_OF_CONDUCT.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../figs/PPL_Logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>propagation_path_list - propagation-path-list</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../css/custom.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/panzoom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="panzoom-theme" content="material">
+<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="oldVA" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#propagation_path_list" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="propagation-path-list" class="md-header__button md-logo" aria-label="propagation-path-list" data-md-component="logo">
+      
+  <img src="../../figs/PPL_Logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            propagation-path-list
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              propagation_path_list
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="oldVA" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    propagation-path-list
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="propagation-path-list" class="md-nav__button md-logo" aria-label="propagation-path-list" data-md-component="logo">
+      
+  <img src="../../figs/PPL_Logo.svg" alt="logo">
+
+    </a>
+    propagation-path-list
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    propagation-path-list
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../propagation-path-list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Format description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;EdgeDiffraction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" EdgeDiffraction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.main_wedge_face_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;main_wedge_face_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.main_wedge_face_material_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;main_wedge_face_material_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.main_wedge_face_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;main_wedge_face_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;opposite_wedge_face_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_material_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;opposite_wedge_face_material_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;opposite_wedge_face_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.vertex_end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;vertex_end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.EdgeDiffraction.vertex_start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;vertex_start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.Inhomogeneity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Inhomogeneity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Inhomogeneity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Inhomogeneity.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Inhomogeneity.time_stamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;time_stamp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Inhomogeneity.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Inhomogeneity.wavefront_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;wavefront_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;InhomogeneityReceiver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" InhomogeneityReceiver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.directivity_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;directivity_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.spreading_loss_db" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;spreading_loss_db
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.time_stamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;time_stamp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneityReceiver.wavefront_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;wavefront_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;InhomogeneitySource
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" InhomogeneitySource">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.directivity_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;directivity_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.sound_power_W" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;sound_power_W
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.time_stamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;time_stamp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySource.wavefront_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;wavefront_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;InhomogeneitySpecularReflection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" InhomogeneitySpecularReflection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.face_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;face_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.material_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;material_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.polygon_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;polygon_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.time_stamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;time_stamp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.InhomogeneitySpecularReflection.wavefront_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;wavefront_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.MaterialBase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;MaterialBase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" MaterialBase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.MaterialBase.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationAnchorBase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;PropagationAnchorBase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" PropagationAnchorBase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationAnchorBase.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationAnchorBase.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;PropagationPath
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" PropagationPath">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPath.identifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;identifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPath.propagation_anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;propagation_anchors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPathList" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;PropagationPathList
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" PropagationPathList">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPathList.dynamic_propagation_paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;dynamic_propagation_paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPathList.material_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;material_database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.PropagationPathList.propagation_paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;propagation_paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Receiver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Receiver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver.directivity_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;directivity_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver.orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Receiver.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.ScalarMaterial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ScalarMaterial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ScalarMaterial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ScalarMaterial.absorption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;absorption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ScalarMaterial.scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;scattering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ScalarMaterial.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.Source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Source
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" Source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.directivity_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;directivity_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.orientation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;orientation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.sound_power_W" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;sound_power_W
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.Source.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;SpecularReflection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" SpecularReflection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection.face_normal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;face_normal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection.interaction_point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;interaction_point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection.material_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;material_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection.polygon_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;polygon_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.SpecularReflection.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ThirdOctaveMaterial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label=" ThirdOctaveMaterial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial.absorption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;absorption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial.impedance_imag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;impedance_imag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial.impedance_real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;impedance_real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial.scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;scattering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propagation_path_list.ThirdOctaveMaterial.type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;load
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagation_path_list.save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;save
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../index.html" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="index.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h1 id="propagation_path_list" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-module"></code>            <span class="doc doc-object-name doc-module-name">propagation_path_list</span>
+
+
+</h1>
+
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Classes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            EdgeDiffraction (propagation_path_list.EdgeDiffraction)" href="#propagation_path_list.EdgeDiffraction">EdgeDiffraction</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Edge diffraction anchor</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            Inhomogeneity (propagation_path_list.Inhomogeneity)" href="#propagation_path_list.Inhomogeneity">Inhomogeneity</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Inhomogeneity anchor</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            InhomogeneityReceiver (propagation_path_list.InhomogeneityReceiver)" href="#propagation_path_list.InhomogeneityReceiver">InhomogeneityReceiver</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Inhomogeneity anchor extension for a receiver</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            InhomogeneitySource (propagation_path_list.InhomogeneitySource)" href="#propagation_path_list.InhomogeneitySource">InhomogeneitySource</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Inhomogeneity anchor extension for a source</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            InhomogeneitySpecularReflection (propagation_path_list.InhomogeneitySpecularReflection)" href="#propagation_path_list.InhomogeneitySpecularReflection">InhomogeneitySpecularReflection</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Inhomogeneity anchor extension for a specular reflection</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            MaterialBase (propagation_path_list.MaterialBase)" href="#propagation_path_list.MaterialBase">MaterialBase</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Base class for all acoustic materials that can be stored in the <code>material_database</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Base class for all propagation anchors</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            PropagationPath (propagation_path_list.PropagationPath)" href="#propagation_path_list.PropagationPath">PropagationPath</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Container of PropagationAnchors representing a propagation path.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            PropagationPathList (propagation_path_list.PropagationPathList)" href="#propagation_path_list.PropagationPathList">PropagationPathList</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Top-level data structure for the propagation path list</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            Receiver (propagation_path_list.Receiver)" href="#propagation_path_list.Receiver">Receiver</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Receiver anchor</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            ScalarMaterial (propagation_path_list.ScalarMaterial)" href="#propagation_path_list.ScalarMaterial">ScalarMaterial</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Acoustic material with scalar absorption and scattering coefficients</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            Source (propagation_path_list.Source)" href="#propagation_path_list.Source">Source</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Source anchor</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            SpecularReflection (propagation_path_list.SpecularReflection)" href="#propagation_path_list.SpecularReflection">SpecularReflection</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Specular reflection anchor</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            ThirdOctaveMaterial (propagation_path_list.ThirdOctaveMaterial)" href="#propagation_path_list.ThirdOctaveMaterial">ThirdOctaveMaterial</a></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Acoustic material with frequency-dependent absorption and scattering coefficients.</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<p><span class="doc-section-title">Functions:</span></p>
+    <ul>
+          <li class="doc-section-item field-body">
+            <b><code><a class="autorefs autorefs-internal" title="            load (propagation_path_list.load)" href="#propagation_path_list.load">load</a></code></b>
+            –
+            <div class="doc-md-description">
+              <p>Load a model from a file.</p>
+            </div>
+          </li>
+          <li class="doc-section-item field-body">
+            <b><code><a class="autorefs autorefs-internal" title="            save (propagation_path_list.save)" href="#propagation_path_list.save">save</a></code></b>
+            –
+            <div class="doc-md-description">
+              <p>Save a model to a file.</p>
+            </div>
+          </li>
+    </ul>
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.EdgeDiffraction" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">EdgeDiffraction</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></p>
+
+
+
+        <p>Edge diffraction anchor</p>
+<p>The edge diffraction anchor is a point in space where sound is diffracted around an edge.
+The diffraction is assumed to be caused by a wedge-shaped edge.</p>
+<p>The main wedge face is defined to be the face that is illuminated by the previous propagation anchor.</p>
+
+
+<details class="todo" open>
+  <summary>Todo</summary>
+  <p>Do we separate outer and inner edge diffraction?</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.interaction_point)" href="#propagation_path_list.EdgeDiffraction.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            main_wedge_face_id
+
+
+  
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.main_wedge_face_id)" href="#propagation_path_list.EdgeDiffraction.main_wedge_face_id">main_wedge_face_id</a></code></b>
+              (<code><span title="int">int</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the main wedge polygon</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            main_wedge_face_material_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.main_wedge_face_material_id)" href="#propagation_path_list.EdgeDiffraction.main_wedge_face_material_id">main_wedge_face_material_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the material of the main wedge face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            main_wedge_face_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.main_wedge_face_normal)" href="#propagation_path_list.EdgeDiffraction.main_wedge_face_normal">main_wedge_face_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the main wedge polygon face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            opposite_wedge_face_id
+
+
+  
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.opposite_wedge_face_id)" href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_id">opposite_wedge_face_id</a></code></b>
+              (<code><span title="int">int</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the opposite wedge polygon</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            opposite_wedge_face_material_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.opposite_wedge_face_material_id)" href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_material_id">opposite_wedge_face_material_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the material of the opposite wedge face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            opposite_wedge_face_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.opposite_wedge_face_normal)" href="#propagation_path_list.EdgeDiffraction.opposite_wedge_face_normal">opposite_wedge_face_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the opposite wedge polygon face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.type)" href="#propagation_path_list.EdgeDiffraction.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;EdgeDiffraction&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            vertex_end
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.vertex_end)" href="#propagation_path_list.EdgeDiffraction.vertex_end">vertex_end</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Vector">Vector</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>End vertex of the wedges edge</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            vertex_start
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.EdgeDiffraction.vertex_start)" href="#propagation_path_list.EdgeDiffraction.vertex_start">vertex_start</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Vector">Vector</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Start vertex of the wedges edge</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.main_wedge_face_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">main_wedge_face_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">main_wedge_face_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the main wedge polygon</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.main_wedge_face_material_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">main_wedge_face_material_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">main_wedge_face_material_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the material of the main wedge face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.main_wedge_face_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">main_wedge_face_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">main_wedge_face_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the main wedge polygon face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.opposite_wedge_face_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">opposite_wedge_face_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">opposite_wedge_face_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the opposite wedge polygon</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.opposite_wedge_face_material_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">opposite_wedge_face_material_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">opposite_wedge_face_material_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the material of the opposite wedge face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.opposite_wedge_face_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">opposite_wedge_face_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">opposite_wedge_face_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the opposite wedge polygon face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'EdgeDiffraction'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'EdgeDiffraction'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.vertex_end" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">vertex_end</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">vertex_end</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Vector">Vector</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>End vertex of the wedges edge</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.EdgeDiffraction.vertex_start" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">vertex_start</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">vertex_start</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Vector">Vector</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Start vertex of the wedges edge</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.Inhomogeneity" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Inhomogeneity</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></p>
+
+
+
+        <p>Inhomogeneity anchor</p>
+<p>This serves both as the base class for all inhomogeneity types and as a generic inhomogeneity anchor.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.Inhomogeneity.interaction_point)" href="#propagation_path_list.Inhomogeneity.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            time_stamp
+
+
+  
+      instance-attribute
+   (propagation_path_list.Inhomogeneity.time_stamp)" href="#propagation_path_list.Inhomogeneity.time_stamp">time_stamp</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Time stamp of the inhomogeneity</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Inhomogeneity.type)" href="#propagation_path_list.Inhomogeneity.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;Inhomogeneity&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            wavefront_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.Inhomogeneity.wavefront_normal)" href="#propagation_path_list.Inhomogeneity.wavefront_normal">wavefront_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the wavefront</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Inhomogeneity.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Inhomogeneity.time_stamp" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">time_stamp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">time_stamp</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Time stamp of the inhomogeneity</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Inhomogeneity.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'Inhomogeneity'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Inhomogeneity'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Inhomogeneity.wavefront_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">wavefront_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">wavefront_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the wavefront</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.InhomogeneityReceiver" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">InhomogeneityReceiver</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            Receiver (propagation_path_list.Receiver)" href="#propagation_path_list.Receiver">Receiver</a></code></p>
+
+
+
+        <p>Inhomogeneity anchor extension for a receiver</p>
+<p>Since the distance law does not apply to inhomogeneous media, the spreading loss of the path is stored in the inhomogeneity receiver.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            directivity_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.directivity_id)" href="#propagation_path_list.InhomogeneityReceiver.directivity_id">directivity_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the directivity pattern</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.interaction_point)" href="#propagation_path_list.InhomogeneityReceiver.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            name
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.name)" href="#propagation_path_list.InhomogeneityReceiver.name">name</a></code></b>
+              (<code><span title="str">str</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Name of the receiver</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            orientation
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.orientation)" href="#propagation_path_list.InhomogeneityReceiver.orientation">orientation</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Quaternion">Quaternion</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Orientation of the source, defined as a quaternion</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            spreading_loss_db
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.spreading_loss_db)" href="#propagation_path_list.InhomogeneityReceiver.spreading_loss_db">spreading_loss_db</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Spreading loss in dB</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            time_stamp
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.time_stamp)" href="#propagation_path_list.InhomogeneityReceiver.time_stamp">time_stamp</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Time stamp of the inhomogeneity</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.type)" href="#propagation_path_list.InhomogeneityReceiver.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;InhomogeneityReceiver&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            wavefront_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneityReceiver.wavefront_normal)" href="#propagation_path_list.InhomogeneityReceiver.wavefront_normal">wavefront_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the wavefront</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.directivity_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">directivity_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">directivity_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the directivity pattern</p>
+<p>This is the identifier of the directivity pattern that is used by the receiver.
+Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.</p>
+
+
+<details class="todo" open>
+  <summary>Todo</summary>
+  <p>The directivities might be added to the data model as well.</p>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Name of the receiver</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.orientation" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">orientation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">orientation</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Quaternion">Quaternion</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Orientation of the source, defined as a quaternion</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.spreading_loss_db" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">spreading_loss_db</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">spreading_loss_db</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Spreading loss in dB</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.time_stamp" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">time_stamp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">time_stamp</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Time stamp of the inhomogeneity</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"InhomogeneityReceiver"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"InhomogeneityReceiver"</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneityReceiver.wavefront_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">wavefront_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">wavefront_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the wavefront</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.InhomogeneitySource" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">InhomogeneitySource</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            Source (propagation_path_list.Source)" href="#propagation_path_list.Source">Source</a></code></p>
+
+
+
+        <p>Inhomogeneity anchor extension for a source</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            directivity_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.directivity_id)" href="#propagation_path_list.InhomogeneitySource.directivity_id">directivity_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the directivity pattern</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.interaction_point)" href="#propagation_path_list.InhomogeneitySource.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            name
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.name)" href="#propagation_path_list.InhomogeneitySource.name">name</a></code></b>
+              (<code><span title="str">str</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Name of the receiver</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            orientation
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.orientation)" href="#propagation_path_list.InhomogeneitySource.orientation">orientation</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Quaternion">Quaternion</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Orientation of the source, defined as a quaternion</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            sound_power_W
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.sound_power_W)" href="#propagation_path_list.InhomogeneitySource.sound_power_W">sound_power_W</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Sound power of the source in Watts</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            time_stamp
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.time_stamp)" href="#propagation_path_list.InhomogeneitySource.time_stamp">time_stamp</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Time stamp of the inhomogeneity</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.type)" href="#propagation_path_list.InhomogeneitySource.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;InhomogeneitySource&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            wavefront_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySource.wavefront_normal)" href="#propagation_path_list.InhomogeneitySource.wavefront_normal">wavefront_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the wavefront</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.directivity_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">directivity_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">directivity_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the directivity pattern</p>
+<p>This is the identifier of the directivity pattern that is used by the receiver.
+Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.</p>
+
+
+<details class="todo" open>
+  <summary>Todo</summary>
+  <p>The directivities might be added to the data model as well.</p>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Name of the receiver</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.orientation" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">orientation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">orientation</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Quaternion">Quaternion</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Orientation of the source, defined as a quaternion</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.sound_power_W" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">sound_power_W</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">sound_power_W</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sound power of the source in Watts</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.time_stamp" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">time_stamp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">time_stamp</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Time stamp of the inhomogeneity</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"InhomogeneitySource"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"InhomogeneitySource"</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySource.wavefront_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">wavefront_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">wavefront_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the wavefront</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.InhomogeneitySpecularReflection" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">InhomogeneitySpecularReflection</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            SpecularReflection (propagation_path_list.SpecularReflection)" href="#propagation_path_list.SpecularReflection">SpecularReflection</a></code></p>
+
+
+
+        <p>Inhomogeneity anchor extension for a specular reflection</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            face_normal
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.face_normal)" href="#propagation_path_list.InhomogeneitySpecularReflection.face_normal">face_normal</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Vector">Vector</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the polygon face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.interaction_point)" href="#propagation_path_list.InhomogeneitySpecularReflection.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            material_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.material_id)" href="#propagation_path_list.InhomogeneitySpecularReflection.material_id">material_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the material</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            polygon_id
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.polygon_id)" href="#propagation_path_list.InhomogeneitySpecularReflection.polygon_id">polygon_id</a></code></b>
+              (<code><span title="int">int</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the polygon that is reflected from</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            time_stamp
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.time_stamp)" href="#propagation_path_list.InhomogeneitySpecularReflection.time_stamp">time_stamp</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Time stamp of the inhomogeneity</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.type)" href="#propagation_path_list.InhomogeneitySpecularReflection.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;InhomogeneitySpecularReflection&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            wavefront_normal
+
+
+  
+      instance-attribute
+   (propagation_path_list.InhomogeneitySpecularReflection.wavefront_normal)" href="#propagation_path_list.InhomogeneitySpecularReflection.wavefront_normal">wavefront_normal</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the wavefront</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.face_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">face_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">face_normal</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Vector">Vector</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the polygon face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.material_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">material_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">material_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the material</p>
+<p>This identifier is used to reference the material in the material database.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.polygon_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">polygon_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">polygon_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the polygon that is reflected from</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.time_stamp" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">time_stamp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">time_stamp</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Time stamp of the inhomogeneity</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"InhomogeneitySpecularReflection"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"InhomogeneitySpecularReflection"</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.InhomogeneitySpecularReflection.wavefront_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">wavefront_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">wavefront_normal</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the wavefront</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.MaterialBase" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">MaterialBase</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>Base class for all acoustic materials that can be stored in the <code>material_database</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.MaterialBase.type)" href="#propagation_path_list.MaterialBase.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;MaterialBase&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.MaterialBase.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'MaterialBase'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'MaterialBase'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.PropagationAnchorBase" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">PropagationAnchorBase</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>Base class for all propagation anchors</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.PropagationAnchorBase.interaction_point)" href="#propagation_path_list.PropagationAnchorBase.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.PropagationAnchorBase.type)" href="#propagation_path_list.PropagationAnchorBase.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;PropagationAnchorBase&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationAnchorBase.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationAnchorBase.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"PropagationAnchorBase"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"PropagationAnchorBase"</span>
+<span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.PropagationPath" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">PropagationPath</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>Container of PropagationAnchors representing a propagation path.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            identifier
+
+
+  
+      instance-attribute
+   (propagation_path_list.PropagationPath.identifier)" href="#propagation_path_list.PropagationPath.identifier">identifier</a></code></b>
+              (<code><span title="str">str</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the propagation path.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            propagation_anchors
+
+
+  
+      instance-attribute
+   (propagation_path_list.PropagationPath.propagation_anchors)" href="#propagation_path_list.PropagationPath.propagation_anchors">propagation_anchors</a></code></b>
+              (<code><span title="typing.List">List</span>[<span title="typing.Union">Union</span>[<a class="autorefs autorefs-internal" title="            Source (propagation_path_list.Source)" href="#propagation_path_list.Source">Source</a>, <a class="autorefs autorefs-internal" title="            Receiver (propagation_path_list.Receiver)" href="#propagation_path_list.Receiver">Receiver</a>, <a class="autorefs autorefs-internal" title="            SpecularReflection (propagation_path_list.SpecularReflection)" href="#propagation_path_list.SpecularReflection">SpecularReflection</a>, <a class="autorefs autorefs-internal" title="            EdgeDiffraction (propagation_path_list.EdgeDiffraction)" href="#propagation_path_list.EdgeDiffraction">EdgeDiffraction</a>, <a class="autorefs autorefs-internal" title="            Inhomogeneity (propagation_path_list.Inhomogeneity)" href="#propagation_path_list.Inhomogeneity">Inhomogeneity</a>, <a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a>]]</code>)
+          –
+          <div class="doc-md-description">
+            <p>List of propagation anchors</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationPath.identifier" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">identifier</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">identifier</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the propagation path.</p>
+<p>This could be the name of the path, or a unique identifier.
+For example a path with a source and a receiver might be called "S-R" for source to receiver.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationPath.propagation_anchors" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">propagation_anchors</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">propagation_anchors</span><span class="p">:</span> <span class="n"><span title="typing.List">List</span></span><span class="p">[</span>
+    <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            Source (propagation_path_list.Source)" href="#propagation_path_list.Source">Source</a></span><span class="p">,</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            Receiver (propagation_path_list.Receiver)" href="#propagation_path_list.Receiver">Receiver</a></span><span class="p">,</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            SpecularReflection (propagation_path_list.SpecularReflection)" href="#propagation_path_list.SpecularReflection">SpecularReflection</a></span><span class="p">,</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            EdgeDiffraction (propagation_path_list.EdgeDiffraction)" href="#propagation_path_list.EdgeDiffraction">EdgeDiffraction</a></span><span class="p">,</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            Inhomogeneity (propagation_path_list.Inhomogeneity)" href="#propagation_path_list.Inhomogeneity">Inhomogeneity</a></span><span class="p">,</span>
+        <span class="n"><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></span><span class="p">,</span>
+    <span class="p">]</span>
+<span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>List of propagation anchors</p>
+<p>This list contains the propagation anchors that make up the propagation path.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.PropagationPathList" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">PropagationPathList</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic.BaseModel">BaseModel</span></code></p>
+
+
+
+        <p>Top-level data structure for the propagation path list</p>
+<p>The propagation path list contains a list of propagation paths, which in turn contain a list of propagation anchors.
+The propagation anchors can be of type
+- Source
+- Receiver
+- SpecularReflection
+- EdgeDiffraction
+- Inhomogeneity
+- InhomogeneitySource
+- InhomogeneityReceiver
+- InhomogeneitySpecularReflection</p>
+<p>The propagation path list also contains a material database, which is a dictionary of materials that can be referenced by the propagation anchors.
+The material database is optional, and can be used to store materials that are used by the propagation anchors.
+The material database is a dictionary of materials, where the key is the material identifier and the value is the material itself.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            dynamic_propagation_paths
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.PropagationPathList.dynamic_propagation_paths)" href="#propagation_path_list.PropagationPathList.dynamic_propagation_paths">dynamic_propagation_paths</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="typing.List">List</span>[<span title="propagation_path_list.PathList">PathList</span>]]</code>)
+          –
+          <div class="doc-md-description">
+            <p>List of dynamic propagation paths</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            material_database
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.PropagationPathList.material_database)" href="#propagation_path_list.PropagationPathList.material_database">material_database</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Union">Union</span>[<a class="autorefs autorefs-internal" title="            ScalarMaterial (propagation_path_list.ScalarMaterial)" href="#propagation_path_list.ScalarMaterial">ScalarMaterial</a>, <a class="autorefs autorefs-internal" title="            ThirdOctaveMaterial (propagation_path_list.ThirdOctaveMaterial)" href="#propagation_path_list.ThirdOctaveMaterial">ThirdOctaveMaterial</a>, <a class="autorefs autorefs-internal" title="            MaterialBase (propagation_path_list.MaterialBase)" href="#propagation_path_list.MaterialBase">MaterialBase</a>]]]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Optional material database storing MaterialBase objects</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            propagation_paths
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.PropagationPathList.propagation_paths)" href="#propagation_path_list.PropagationPathList.propagation_paths">propagation_paths</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.PathList">PathList</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>List of propagation paths</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationPathList.dynamic_propagation_paths" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">dynamic_propagation_paths</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">dynamic_propagation_paths</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="typing.List">List</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.PathList">PathList</span></span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>List of dynamic propagation paths</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationPathList.material_database" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">material_database</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">material_database</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span>
+    <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span>
+        <span class="n"><span title="str">str</span></span><span class="p">,</span>
+        <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span>
+            <span class="n"><a class="autorefs autorefs-internal" title="            ScalarMaterial (propagation_path_list.ScalarMaterial)" href="#propagation_path_list.ScalarMaterial">ScalarMaterial</a></span><span class="p">,</span>
+            <span class="n"><a class="autorefs autorefs-internal" title="            ThirdOctaveMaterial (propagation_path_list.ThirdOctaveMaterial)" href="#propagation_path_list.ThirdOctaveMaterial">ThirdOctaveMaterial</a></span><span class="p">,</span>
+            <span class="n"><a class="autorefs autorefs-internal" title="            MaterialBase (propagation_path_list.MaterialBase)" href="#propagation_path_list.MaterialBase">MaterialBase</a></span><span class="p">,</span>
+        <span class="p">],</span>
+    <span class="p">]</span>
+<span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Optional material database storing MaterialBase objects</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.PropagationPathList.propagation_paths" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">propagation_paths</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">propagation_paths</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.PathList">PathList</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>List of propagation paths</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.Receiver" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Receiver</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></p>
+
+
+
+        <p>Receiver anchor</p>
+<p>The receiver anchor is a point in space where sound is received.
+It is assumed to be a point receiver, i.e. it has no spatial extent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            directivity_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Receiver.directivity_id)" href="#propagation_path_list.Receiver.directivity_id">directivity_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the directivity pattern</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.Receiver.interaction_point)" href="#propagation_path_list.Receiver.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            name
+
+
+  
+      instance-attribute
+   (propagation_path_list.Receiver.name)" href="#propagation_path_list.Receiver.name">name</a></code></b>
+              (<code><span title="str">str</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Name of the receiver</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            orientation
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Receiver.orientation)" href="#propagation_path_list.Receiver.orientation">orientation</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Quaternion">Quaternion</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Orientation of the source, defined as a quaternion</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Receiver.type)" href="#propagation_path_list.Receiver.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;Receiver&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Receiver.directivity_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">directivity_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">directivity_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the directivity pattern</p>
+<p>This is the identifier of the directivity pattern that is used by the receiver.
+Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.</p>
+
+
+<details class="todo" open>
+  <summary>Todo</summary>
+  <p>The directivities might be added to the data model as well.</p>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Receiver.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Receiver.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Name of the receiver</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Receiver.orientation" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">orientation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">orientation</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Quaternion">Quaternion</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Orientation of the source, defined as a quaternion</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Receiver.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'Receiver'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Receiver'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.ScalarMaterial" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ScalarMaterial</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            MaterialBase (propagation_path_list.MaterialBase)" href="#propagation_path_list.MaterialBase">MaterialBase</a></code></p>
+
+
+
+        <p>Acoustic material with scalar absorption and scattering coefficients</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            absorption
+
+
+  
+      instance-attribute
+   (propagation_path_list.ScalarMaterial.absorption)" href="#propagation_path_list.ScalarMaterial.absorption">absorption</a></code></b>
+              (<code><span title="float">float</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Absorption coefficient, defined for the 1/3 octave band center frequencies</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            scattering
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ScalarMaterial.scattering)" href="#propagation_path_list.ScalarMaterial.scattering">scattering</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Scattering coefficient, defined for the 1/3 octave band center frequencies</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ScalarMaterial.type)" href="#propagation_path_list.ScalarMaterial.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;ScalarMaterial&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ScalarMaterial.absorption" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">absorption</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">absorption</span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Absorption coefficient, defined for the 1/3 octave band center frequencies</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ScalarMaterial.scattering" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">scattering</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">scattering</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Scattering coefficient, defined for the 1/3 octave band center frequencies</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ScalarMaterial.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'ScalarMaterial'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ScalarMaterial'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.Source" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">Source</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></p>
+
+
+
+        <p>Source anchor</p>
+<p>The source anchor is a point in space where sound is emitted.
+It is assumed to be a point source, i.e. it has no spatial extent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            directivity_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Source.directivity_id)" href="#propagation_path_list.Source.directivity_id">directivity_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the directivity pattern</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.Source.interaction_point)" href="#propagation_path_list.Source.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            name
+
+
+  
+      instance-attribute
+   (propagation_path_list.Source.name)" href="#propagation_path_list.Source.name">name</a></code></b>
+              (<code><span title="str">str</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Name of the receiver</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            orientation
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Source.orientation)" href="#propagation_path_list.Source.orientation">orientation</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Quaternion">Quaternion</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Orientation of the source, defined as a quaternion</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            sound_power_W
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Source.sound_power_W)" href="#propagation_path_list.Source.sound_power_W">sound_power_W</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Sound power of the source in Watts</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.Source.type)" href="#propagation_path_list.Source.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;Source&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.directivity_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">directivity_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">directivity_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the directivity pattern</p>
+<p>This is the identifier of the directivity pattern that is used by the receiver.
+Currently, the directivity pattern is not part of the data model, but it is assumed that the directivity pattern is stored on disk and is loaded separately.</p>
+
+
+<details class="todo" open>
+  <summary>Todo</summary>
+  <p>The directivities might be added to the data model as well.</p>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.name" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Name of the receiver</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.orientation" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">orientation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">orientation</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Quaternion">Quaternion</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Orientation of the source, defined as a quaternion</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.sound_power_W" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">sound_power_W</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">sound_power_W</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sound power of the source in Watts</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.Source.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'Source'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Source'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.SpecularReflection" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">SpecularReflection</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            PropagationAnchorBase (propagation_path_list.PropagationAnchorBase)" href="#propagation_path_list.PropagationAnchorBase">PropagationAnchorBase</a></code></p>
+
+
+
+        <p>Specular reflection anchor</p>
+<p>The specular reflection anchor is a point in space where sound is reflected from a surface.
+The reflection is assumed to be specular, i.e. the angle of incidence is equal to the angle of reflection.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            face_normal
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.SpecularReflection.face_normal)" href="#propagation_path_list.SpecularReflection.face_normal">face_normal</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.Vector">Vector</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Normal of the polygon face</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            interaction_point
+
+
+  
+      instance-attribute
+   (propagation_path_list.SpecularReflection.interaction_point)" href="#propagation_path_list.SpecularReflection.interaction_point">interaction_point</a></code></b>
+              (<code><span title="propagation_path_list.Vector">Vector</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Interaction point of the propagation anchor.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            material_id
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.SpecularReflection.material_id)" href="#propagation_path_list.SpecularReflection.material_id">material_id</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the material</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            polygon_id
+
+
+  
+      instance-attribute
+   (propagation_path_list.SpecularReflection.polygon_id)" href="#propagation_path_list.SpecularReflection.polygon_id">polygon_id</a></code></b>
+              (<code><span title="int">int</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Identifier of the polygon that is reflected from</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.SpecularReflection.type)" href="#propagation_path_list.SpecularReflection.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;SpecularReflection&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.SpecularReflection.face_normal" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">face_normal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">face_normal</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.Vector">Vector</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Normal of the polygon face</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.SpecularReflection.interaction_point" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">interaction_point</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">interaction_point</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.Vector">Vector</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Interaction point of the propagation anchor.</p>
+<p>This is the point in space where the propagation anchor interacts with the environment.
+For example, for a source this could be the point where the sound is emitted, and for a receiver this could be the point where the sound is received.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.SpecularReflection.material_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">material_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">material_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the material</p>
+<p>This identifier is used to reference the material in the material database.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.SpecularReflection.polygon_id" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">polygon_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">polygon_id</span><span class="p">:</span> <span class="n"><span title="int">int</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Identifier of the polygon that is reflected from</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.SpecularReflection.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s1">'SpecularReflection'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'SpecularReflection'</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="propagation_path_list.ThirdOctaveMaterial" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-class"></code>            <span class="doc doc-object-name doc-class-name">ThirdOctaveMaterial</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="            MaterialBase (propagation_path_list.MaterialBase)" href="#propagation_path_list.MaterialBase">MaterialBase</a></code></p>
+
+
+
+        <p>Acoustic material with frequency-dependent absorption and scattering coefficients.</p>
+<p>The absorption and scattering coefficients are stored as magnitude spectra, which are defined for the 1/3 octave band center frequencies.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            absorption
+
+
+  
+      instance-attribute
+   (propagation_path_list.ThirdOctaveMaterial.absorption)" href="#propagation_path_list.ThirdOctaveMaterial.absorption">absorption</a></code></b>
+              (<code><span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>Absorption coefficient, defined for the 1/3 octave band center frequencies</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            impedance_imag
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ThirdOctaveMaterial.impedance_imag)" href="#propagation_path_list.ThirdOctaveMaterial.impedance_imag">impedance_imag</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            impedance_real
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ThirdOctaveMaterial.impedance_real)" href="#propagation_path_list.ThirdOctaveMaterial.impedance_real">impedance_real</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Real part of the material impedance, defined for the 1/3 octave band center frequencies, optional</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            scattering
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ThirdOctaveMaterial.scattering)" href="#propagation_path_list.ThirdOctaveMaterial.scattering">scattering</a></code></b>
+              (<code><span title="typing.Optional">Optional</span>[<span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Scattering coefficient, defined for the 1/3 octave band center frequencies</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><a class="autorefs autorefs-internal" title="            type
+
+
+  
+      class-attribute
+      instance-attribute
+   (propagation_path_list.ThirdOctaveMaterial.type)" href="#propagation_path_list.ThirdOctaveMaterial.type">type</a></code></b>
+              (<code><span title="typing.Literal">Literal</span>[&#39;ThirdOctaveMaterial&#39;]</code>)
+          –
+          <div class="doc-md-description">
+            <p>Discriminator field</p>
+          </div>
+        </li>
+    </ul>
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ThirdOctaveMaterial.absorption" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">absorption</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">absorption</span><span class="p">:</span> <span class="n"><span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Absorption coefficient, defined for the 1/3 octave band center frequencies</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ThirdOctaveMaterial.impedance_imag" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">impedance_imag</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">impedance_imag</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Imaginary part of the material impedance, defined for the 1/3 octave band center frequencies, optional</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ThirdOctaveMaterial.impedance_real" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">impedance_real</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">impedance_real</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Real part of the material impedance, defined for the 1/3 octave band center frequencies, optional</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ThirdOctaveMaterial.scattering" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">scattering</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">scattering</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.MagnitudeSpectra">MagnitudeSpectra</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Scattering coefficient, defined for the 1/3 octave band center frequencies</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="propagation_path_list.ThirdOctaveMaterial.type" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-attribute"></code>            <span class="doc doc-object-name doc-attribute-name">type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nb">type</span><span class="p">:</span> <span class="n"><span title="typing.Literal">Literal</span></span><span class="p">[</span><span class="s2">"ThirdOctaveMaterial"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ThirdOctaveMaterial"</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Discriminator field</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="propagation_path_list.load" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">load</span><span class="p">(</span><span class="n">model_type</span><span class="p">:</span> <span class="n"><span title="typing.Type">Type</span></span><span class="p">[</span><span class="n"><span title="propagation_path_list.T">T</span></span><span class="p">],</span> <span class="n">file</span><span class="p">:</span> <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span> <span class="n"><span title="str">str</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><span title="propagation_path_list.T">T</span></span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Load a model from a file.</p>
+<p>This function loads a file from the file system and tries to parse it as a given type.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+            <b><code>model_type</code></b>
+              (<code><span title="typing.Type">Type</span>[<span title="propagation_path_list.T">T</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>The type of the model to load.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>file</code></b>
+              (<code><span title="typing.Union">Union</span>[<span title="pathlib.Path">Path</span>, <span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>The file to load the model from.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Returns:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><span title="propagation_path_list.T">T</span></code>
+          –
+          <div class="doc-md-description">
+            <p>An instance of the model type.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            –
+          <div class="doc-md-description">
+            <p>If the file does not exist.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><span title="ValueError">ValueError</span></code>
+            –
+          <div class="doc-md-description">
+            <p>If the file extension is not supported.</p>
+          </div>
+        </li>
+    </ul>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="propagation_path_list.save" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">save</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">save</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span> <span class="n"><span title="str">str</span></span><span class="p">],</span> <span class="n">model</span><span class="p">:</span> <span class="n"><span title="pydantic.BaseModel">BaseModel</span></span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Save a model to a file.</p>
+<p>This function saves a data structure to the file system.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+            <b><code>file</code></b>
+              (<code><span title="typing.Union">Union</span>[<span title="pathlib.Path">Path</span>, <span title="str">str</span>]</code>)
+          –
+          <div class="doc-md-description">
+            <p>The file to save the model to.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>model</code></b>
+              (<code><span title="pydantic.BaseModel">BaseModel</span></code>)
+          –
+          <div class="doc-md-description">
+            <p>The model to save.</p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><span title="TypeError">TypeError</span></code>
+            –
+          <div class="doc-md-description">
+            <p>If the file argument is not a Path, str, or stream.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><span title="ValueError">ValueError</span></code>
+            –
+          <div class="doc-md-description">
+            <p>If the file extension is not supported.</p>
+          </div>
+        </li>
+    </ul>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024-present Pascal Palenda & Institute for Hearing Technology and Acoustics (IHTA), RWTH Aachen University
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="http://www.akustik.rwth-aachen.de" target="_blank" rel="noopener" title="IHTA website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/IHTA-RWTH-Aachen-University/propagation-path-list" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.indexes", "search.suggest", "search.highlight", "navigation.top"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+        <script src="../../assets/javascripts/panzoom.min.js"></script>
+      
+        <script src="../../assets/javascripts/zoompan.js"></script>
+      
+    
+  </body>
+</html>
